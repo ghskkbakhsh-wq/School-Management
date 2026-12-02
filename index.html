@@ -1,0 +1,1141 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#001a3d"><link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>School Management System</title>
+<style id=st>
+:root{--pri:#001a3d;--priink:#fff;--top:#111827;--topink:#fff;--side:#fff;--sideink:#1b1b1f;--bg:#f1f3f8;--rad:12px;--ink:#1b1b1f;--m:var(--pri);--pk:color-mix(in srgb,var(--pri) 30%,#fff);--pale:color-mix(in srgb,var(--pri) 9%,#fff);--ok:#d7f2dc;--bad:#ffd6dc;--ff:'Segoe UI',Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 UR,var(--ff)}
+#app{display:flex;min-height:100vh}
+#sb{width:230px;flex:none;background:var(--side);color:var(--sideink);border-inline-end:1px solid #0001;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:12px 10px;gap:8px;z-index:20}
+.lgo{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:6px 6px 12px;border-bottom:1px solid #0001}.lgo b{line-height:1.3;font-size:.95rem}
+.lgi{width:var(--lg,.8in);height:var(--lg,.8in);object-fit:contain;display:block;flex:none}
+.pw{font-size:.7rem;opacity:.6;text-align:center;padding:8px 4px 2px}
+#nav{display:flex;flex-direction:column;gap:4px;flex:1;padding-top:8px}
+#nav button{border:0;background:none;color:inherit;font:inherit;padding:9px 12px;border-radius:var(--rad);cursor:pointer;text-align:start}
+#nav button.on{background:var(--pri);color:var(--priink)}#nav button:not(.on):hover{background:var(--pale);color:var(--ink)}
+#mn{flex:1;min-width:0}
+#top{background:var(--top);color:var(--topink);display:flex;align-items:center;gap:12px;padding:10px 18px;position:sticky;top:0;z-index:5;border-radius:0 0 var(--rad) var(--rad)}
+#top h1{margin:0;font-size:1.3rem;font-weight:500;flex:1}#q{width:min(260px,35%)}#cs,#who{font-size:.8rem;opacity:.85;white-space:nowrap}
+#mb{display:none;background:none;border:0;padding:8px 6px;cursor:pointer;flex-direction:column;gap:5px;color:inherit}#mb i{display:block;width:22px;height:3px;background:currentColor;border-radius:2px}
+#ov{display:none}
+main{padding:14px 18px}
+body.lg #sb,body.lg #top{display:none}
+.bn{background:linear-gradient(100deg,var(--pri),color-mix(in srgb,var(--pri) 50%,#12a594));color:var(--priink);border-radius:var(--rad);padding:18px 22px;margin-bottom:16px;display:flex;align-items:center;gap:18px}
+.bn h2{margin:0;font-size:1.8rem}.bn small{opacity:.85}
+.hb{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.hbx{background:#fff;border-radius:26px;padding:22px 10px 18px;box-shadow:0 2px 8px #0001;cursor:pointer;text-align:center;border:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .15s,box-shadow .15s}
+.hbx:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0002}
+.hbx i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:var(--priink);background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 55%,#12a594));box-shadow:0 4px 10px color-mix(in srgb,var(--pri) 35%,transparent)}
+.hbx svg{width:36px;height:36px;fill:currentColor}.hbx b{font-size:1rem;line-height:1.25}
+.ctr{text-align:center;margin-top:24px}
+.wrap{direction:rtl;overflow-x:auto;border:1px solid var(--pk);border-radius:var(--rad);background:#fff;margin-bottom:12px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--pk);padding:3px 6px;text-align:center;min-width:88px;font-size:.92rem;line-height:1.55}
+th{font-size:1rem;background:var(--pale);border-bottom:2px solid var(--m)}
+.wrap td{font-size:15px;line-height:1.5}.wrap th{font-size:16px}.wrap td.nm{font-size:16px}.wrap td .s{font-size:15px}
+.mt td.ro{background:#ececec;color:#333}
+td.nm{font-weight:700;min-width:150px;cursor:pointer;background:var(--pale)}
+td.e{cursor:pointer}td.e:hover{background:var(--pale)}
+td.f{color:#aaa;background:#f1f1f1}td.g{background:var(--bad);color:#9c0006;font-weight:700}td.mu{background:#e3eefb}
+.s{font-weight:700}.sub-row td{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--m);border-radius:18px;padding:2px 12px;cursor:pointer;background:#fff}.chip.on{background:var(--m);color:var(--priink)}
+.btn{border:0;background:var(--pri);color:var(--priink);font:inherit;padding:6px 14px;border-radius:calc(var(--rad)*.7);cursor:pointer;margin:2px}.btn.g{background:#6b7280;color:#fff}.btn.r{background:#b3261e;color:#fff}
+h2{font-size:1.2rem;margin:14px 0 6px}
+select,input{font:inherit;font-size:.95rem;padding:3px 6px;border:1px solid #aaa;border-radius:6px;max-width:100%}
+input[type=color]{padding:0;width:44px;height:30px}input[type=range]{padding:0}
+.ok{background:var(--ok)}
+#m{display:none;position:fixed;inset:0;background:#0007;align-items:center;justify-content:center;z-index:30}
+.box{background:#fff;padding:16px;border-radius:var(--rad);min-width:270px;max-width:92vw;max-height:90vh;overflow:auto}.box label{display:block;margin-top:8px}.box select,.box input{width:100%}
+.row{display:flex;gap:10px;margin:6px 0;align-items:center;flex-wrap:wrap}.lb{display:inline-flex;gap:6px;align-items:center;margin:2px 10px 2px 0}
+.note{color:#666;font-size:.88rem}
+.card{background:#fff;border:1px solid var(--pk);border-radius:var(--rad);padding:8px 14px;margin:10px 0}.big{display:block;width:100%;margin:12px 0;padding:12px;font-size:1.1rem}
+.pg{display:grid;gap:10px;margin-bottom:12px}
+.slip{border:2px solid var(--m);background:#fff;padding:6px 8px}.slip .sph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--m);margin-bottom:4px;padding-bottom:2px}.slip .sph b{font-size:1.3rem}.slip .sph span{font-size:.8rem;color:#666}
+.slip table{width:100%;direction:rtl;table-layout:fixed}.slip th:last-child,.slip td:last-child{width:15%}.slip td,.slip th{min-width:0}
+.wrap.l,.card table{direction:ltr}input{unicode-bidi:plaintext}
+#vL{max-width:640px;margin:auto}
+.lfs{overflow-x:auto}
+.lf{background:#fff;border:1px solid #bbb;margin:12px 0;padding:6mm;min-width:900px;max-width:297mm;font-family:Calibri,Carlito,'Segoe UI',UR,Arial,sans-serif;color:#000}
+.lf table{width:100%;border-collapse:collapse;table-layout:fixed}
+.lf th,.lf td{border:1px solid #000;padding:2px 4px;text-align:center;min-width:0;font-size:12pt;height:8mm;vertical-align:middle;line-height:1.3;background:#fff}
+.lf th{font-weight:700}.lf .t1{font-size:16pt;height:9mm}.lf .t2{font-size:14pt;height:10mm}
+.lf tr.tall td{height:38mm}.lf tr.sp td{height:5mm}
+.lf tr.ft td{border:0;font-weight:700;text-align:left;padding-top:8mm;height:auto}.lf td.hm{text-align:center}
+.u{direction:rtl;unicode-bidi:plaintext}
+.fi{width:100%;border:1px dashed var(--m);background:#eef4ff;text-align:center}
+#pa,#pgs{display:none}
+body.pr #app{display:none}body.pr #pa{display:block;padding:10px;background:#e8e8ee}
+.ptb{position:sticky;top:0;z-index:5;background:#fff;padding:8px;border-bottom:1px solid #ccc;margin:-10px -10px 10px}
+#pc .lf{margin:0 auto 12px}
+td.n{text-align:start;unicode-bidi:plaintext}.pt{margin:6px 0}.fl{float:left;height:8mm}
+/* result sheet + card */
+.sh,.rcard{background:#fff;color:#000;font-family:Calibri,Carlito,'Segoe UI',UR,Arial,sans-serif;margin:12px auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sh{border:1px solid #bbb;padding:4mm;min-width:720px;max-width:230mm}
+.rcard{border:2px solid #000;padding:3mm;min-width:700px;max-width:195mm}
+.hd{display:flex;align-items:center;gap:4mm;margin-bottom:2mm}.hd img{width:var(--lg,.8in);height:var(--lg,.8in);object-fit:contain}
+.hd .tt{flex:1;text-align:center;line-height:1.2}.hd .tt b{display:block;font-size:20pt}.hd .tt span{display:block;font-size:11pt}
+.sh .hd .tt b{font-size:16pt}.sh .hd .tt .b2{font-size:15pt;font-weight:600}
+.rcard .hd .tt b{color:#c00000;font-size:22pt;font-weight:900}
+.cn{border:2px solid #c00000;border-radius:50%;padding:3mm 6mm;color:#c00000;font-weight:700;font-size:14pt;text-align:center;min-width:28mm}
+.mt{border-collapse:collapse;width:100%}
+.mt th,.mt td{border:1px solid #000;font-size:11pt;padding:1px 4px;text-align:center;height:7mm;min-width:0;line-height:1.3;background:#fff}
+.mt th,.mt tr.tmr td{background:#111;color:#fff;font-weight:700;border-color:#555}
+.mt td.n{text-align:start;white-space:nowrap;padding:1px 6px}
+.mt input{width:100%;min-width:46px;border:0;text-align:center;background:transparent;font:inherit;padding:2px;border-radius:0;color:inherit}
+.mt tr.tmr input{color:#fff}.mt td input:focus{background:#fff8c4;outline:2px solid var(--pri)}
+.it{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:1mm}
+.it td{border:1px solid #000;padding:1mm 2mm;font-size:12pt;height:8mm;min-width:0;background:#fff}.it td.lb2{font-weight:700;width:27%}.it td.lb3{font-weight:700;width:14%}.it td.u{text-align:right}.it td.c{text-align:center;font-weight:700}
+.ct{width:100%;border-collapse:collapse;margin-bottom:1mm}
+.ct th,.ct td{border:1px solid #6f8f5c;padding:0 3px;font-size:11pt;height:6.8mm;min-width:0;text-align:center;line-height:1.25;background:#fff;white-space:nowrap}
+.ct th.th{background:#385723;color:#fff;font-size:12pt;border-color:#fff}
+.ct tr.c2 th{background:#a9d18e;color:#1f3864;border-bottom:1px solid #6f8f5c;font-size:11pt}
+.ct td.nn{background:#c5e0b3;color:#1f3864;width:1%}.ct td.sj{text-align:start;width:auto;color:#1f3864}.ct td.bd{font-weight:700;color:#1f3864;background:#e2efd9}
+.ct tr.tr td{background:#548235;color:#fff;font-weight:700}
+.gt{width:100%;border-collapse:collapse;margin:1mm 0}
+.gt td{background:#c00000;color:#fff;font-weight:700;font-size:11pt;text-align:center;border:1px solid #fff;height:9mm;min-width:0;padding:0 3px}.gt td.v{font-size:15pt}
+.chart{margin-top:3mm;border:1px solid #888}
+.chart .cht{text-align:center;color:#555;letter-spacing:1px;font-size:11pt;padding:2mm;background:#fff}
+.chart .bars{display:flex;height:34mm;background:linear-gradient(#fff,#dfe7f5);padding:0 2mm;gap:3mm;align-items:flex-end}
+.chart .bw{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.chart .pv{color:#c00000;font-weight:700;font-size:10pt}.chart .bar{width:62%;background:#f4b183;border:1px solid #c98f66}
+.chart .lbls{display:flex;gap:3mm;background:#1b2f6b;color:#fff;font-weight:700;font-size:10pt;padding:1.5mm 2mm}.chart .lbls span{flex:1;text-align:center}
+.sg{display:flex;justify-content:space-between;margin-top:14mm;font-weight:700}.sg span{border-top:1px solid #000;padding-top:2px;min-width:50mm;text-align:center}
+@media(max-width:800px){
+#app{display:block}
+#sb{position:fixed;left:0;top:0;bottom:0;height:100%;width:250px;transform:translateX(-105%);transition:transform .2s;box-shadow:2px 0 12px #0005}
+body.so #sb{transform:none}
+body.so #ov{display:block;position:fixed;inset:0;background:#0006;z-index:19}
+.hb{grid-template-columns:repeat(2,1fr);gap:12px}.bn{padding:14px}#mb{display:flex}#top{padding:8px 10px;gap:8px;flex-wrap:wrap}#top h1{font-size:1.05rem}#q{width:100%;order:9}main{padding:10px}.bn h2{font-size:1.4rem}}
+@media print{body.pr{background:#fff}body.pr #pa{padding:0;background:#fff}.ptb{display:none}
+#pc .wrap{overflow:visible!important;border:0;border-radius:0}#pc table{width:100%!important}#pc th,#pc td{min-width:0!important;padding:2px 3px;font-size:12px}#pc tr{break-inside:avoid}#pc thead{display:table-header-group}#pc .bigp th,#pc .bigp td{font-size:15px!important;padding:3px 4px;line-height:1.4}#pc .bigp td.nm{font-size:16px!important}#pc .bigp .s{font-size:15px}
+#pc .pg{height:188mm;grid-template-rows:repeat(4,1fr);gap:3mm;margin:0;break-after:page}#pc .pg:last-child{break-after:auto}#pc .slip{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:3px 6px}#pc .slip th,#pc .slip td{font-size:13px;padding:1px 3px;line-height:1.35}#pc .slip .sph b{font-size:15px}#pc .slip .sph span{font-size:12px}
+#pc .lf{border:0;padding:0;margin:0;min-width:0;max-width:none;break-after:page;break-inside:avoid}#pc .lf:last-child{break-after:auto}#pc .lf th,#pc .lf td{font-size:12pt;padding:2px 4px}#pc .lf .t1{font-size:16pt}#pc .lf .t2{font-size:14pt}
+#pc .sh,#pc .rcard{margin:0;min-width:0;max-width:none;break-after:page;break-inside:avoid}#pc .sh{border:0;padding:0}#pc .rcard{padding:2mm}#pc .sh:last-child,#pc .rcard:last-child{break-after:auto}
+#pc .mt th,#pc .mt td{font-size:11pt;padding:1px 3px}#pc .ct th,#pc .ct td{font-size:10.5pt;padding:0 2px}#pc .gt td{font-size:11pt;padding:0 3px}#pc .gt td.v{font-size:15pt}#pc .it td{font-size:12pt;padding:1mm 2mm}}
+/* fees: fee sheet + fee vouchers */
+.fsh{border-collapse:collapse;width:100%}
+.fsh th,.fsh td{font-size:.82rem;padding:2px 4px;min-width:0;white-space:nowrap;line-height:1.35}
+.fsh .mcol{min-width:54px}
+.fsh input{width:58px;padding:1px 2px;font-size:.8rem;border:1px solid #bbb;border-radius:4px;text-align:center;background:#fff}
+.fsh tfoot td{font-weight:700;background:var(--pale)}
+.fshh{display:none}
+.fvpage{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:0 auto 6mm;background:#fff;padding:4mm;max-width:297mm}
+.fv{border:1.5px solid #111;border-radius:2mm;padding:2.5mm;background:#fff;font-family:Calibri,Carlito,'Segoe UI',UR,Arial,sans-serif;color:#000;font-size:8.5pt;display:flex;flex-direction:column;gap:1.2mm;min-width:0}
+.fv .fvh{display:flex;align-items:center;gap:3mm;border-bottom:1.5px solid #111;padding-bottom:1.2mm}
+.fv .fvh img{width:12mm;height:12mm;object-fit:contain;flex:none}
+.fv .fvtl{flex:1;text-align:center;line-height:1.15}
+.fv .fvtl b{display:block;font-size:11.5pt}
+.fv .fvtl span{display:block;font-size:9.5pt;font-weight:700;letter-spacing:.5px}
+.fv .fvtl small{display:block;font-size:7.5pt;color:#333}
+.fv .fvm{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px solid #999;padding-bottom:.6mm}
+.fv table{width:100%;border-collapse:collapse;table-layout:fixed}
+.fv th,.fv td{border:1px solid #444;padding:0 1.5mm;height:4.4mm;font-size:7.6pt;line-height:1.1;text-align:center;min-width:0;background:#fff}
+.fv th{background:#e8e8e8;font-weight:700}
+.fv td.tl{text-align:left}
+.fv td.v{font-weight:700}
+.fv .fvi td{height:5mm;font-size:8pt}
+.fv .fvi td.lb{background:#f2f2f2;font-weight:700;width:24%;white-space:nowrap}
+.fv tr.tot td{font-weight:700;background:#f2f2f2}
+.fv .fvsub{font-weight:700;font-size:8pt;margin-top:.4mm;background:#f2f2f2;border:1px solid #444;border-bottom:0;padding:.5mm 1.5mm;text-align:center}
+.fv .fvmonth{margin-top:0}
+.fv .fvn{font-size:6.8pt;color:#222;line-height:1.35;margin-top:auto;border-top:1px dashed #999;padding-top:.8mm}
+@media print{
+ #pc .fshh{display:block;text-align:center;margin-bottom:2mm}
+ #pc .fshh b{display:block;font-size:14pt}
+ #pc .fshh span{font-size:10pt}
+ #pc .fsh{table-layout:fixed}
+ #pc .fsh th,#pc .fsh td{font-size:6pt;padding:1px 1px;height:auto;line-height:1.2;white-space:normal;overflow:hidden}
+ #pc .fsh .mcol{min-width:0}
+ #pc .fsh input{width:auto;border:0;padding:0;font-size:6pt}
+ #pc .fvpage{display:grid;grid-template-columns:1fr 1fr;gap:4mm;padding:0;margin:0;max-width:none;break-after:page}
+ #pc .fvpage:last-child{break-after:auto}
+ #pc .fv{height:188mm;border:1px solid #000;padding:2mm;font-size:8pt;break-inside:avoid}
+ #pc .fv th,#pc .fv td{font-size:7.4pt;padding:0 1mm;height:4.2mm;min-width:0}
+ #pc .fv .fvn{font-size:6.6pt}
+}
+</style><style id=nv>
+body{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%) fixed;color:var(--pgink)}
+body.pr{background:#e8e8ee}
+html{scrollbar-width:thin;scrollbar-color:#8886 transparent}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#8886;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+#app{padding:16px;gap:16px}
+#sb{background:var(--sbk);color:var(--sbink);border:0;border-radius:32px;height:calc(100vh - 32px);top:16px;width:262px;padding:20px 12px 12px;box-shadow:0 10px 30px #0006;overflow:hidden}
+#sbl{display:flex;justify-content:center;align-items:center;padding:0 0 14px;border-bottom:1px solid var(--sbline)}
+#nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;gap:2px;padding:14px 0;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+#nav::-webkit-scrollbar{display:none;width:0;height:0}
+#nav button{display:flex;align-items:center;gap:14px;color:var(--sbmut);padding:10px 14px;border-radius:16px;flex:none;white-space:nowrap}
+#nav button span{overflow:hidden;text-overflow:ellipsis}
+#nav button svg{width:22px;height:22px;fill:currentColor;flex:none}
+#nav button:hover:not(.on){background:color-mix(in srgb,var(--sbink) 9%,transparent);color:var(--sbink)}
+#nav button.on{background:color-mix(in srgb,var(--sbink) 13%,transparent);color:var(--sbink);font-weight:700;box-shadow:inset 3px 0 0 var(--acc)}
+#nav hr{border:0;border-top:1px solid var(--sbline);margin:8px 4px;width:100%;flex:none}
+.pw{color:var(--sbmut)}
+#top{background:transparent;color:var(--pgink);padding:6px 6px 14px;border-radius:0;position:static}
+#tw{flex:1;min-width:0}#top h1{font-size:1.6rem;font-weight:600;line-height:1.2}#tw small{color:var(--pgmut);font-size:1rem}
+#tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#top .btn.g{background:var(--cdk);color:var(--cdink);border-radius:20px;padding:8px 16px}
+#q{background:var(--cdk);color:var(--cdink);border:0;border-radius:20px;padding:9px 16px}#q::placeholder{color:var(--cdmut)}
+#cs,#who{color:var(--pgmut)}#cs:empty,#who:empty{display:none}
+main{padding:6px 6px 24px}
+#pgc{color:var(--pgink)}#pgc>h2{color:var(--pgink)}#pgc>.note,#pgc>p{color:var(--pgmut)}
+.wrap,.card,.lfs,.sh,.rcard,.lf,.slip{color:#1b1b1f}.card{border-radius:22px}.wrap{border-radius:20px}
+.chip{color:#1b1b1f}.chip.on{color:var(--priink)}
+.btn{border-radius:14px}
+#pgc>.row select,#pgc>.row input{background:var(--cdk);color:var(--cdink);border:0;border-radius:14px;padding:9px 14px}
+.bn2{position:relative;display:flex;border-radius:36px;overflow:hidden;min-height:230px;background:var(--cdk);box-shadow:0 10px 30px #0005;margin-bottom:22px}
+.bn2 .bt{position:relative;z-index:2;width:40%;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--cdink)}
+.bn2 h2{margin:0;font-size:2.2rem;line-height:1.15;color:var(--cdink)}.bn2 small{color:var(--cdmut);font-size:1rem}
+.bn2 .bi{position:absolute;inset:0 0 0 38%;background:linear-gradient(120deg,var(--g2),var(--g3)) center/cover;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:22px}
+.stc{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--cdk) 85%,transparent);color:var(--cdink);border:0;border-radius:24px;padding:16px 18px;font:inherit;cursor:pointer;text-align:start;box-shadow:0 6px 18px #0004;transition:transform .15s}.stc:hover{transform:translateY(-3px)}
+.stc i{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#ff6a00));display:grid;place-items:center;flex:none}.stc svg{width:28px;height:28px;fill:var(--accink)}
+.stc b{display:block;font-size:1.9rem;line-height:1}.stc span{color:var(--cdmut);font-size:.9rem}
+.dg{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px;margin-bottom:22px}
+.cd{background:color-mix(in srgb,var(--cdk) 85%,transparent);border-radius:28px;padding:18px 20px;color:var(--cdink);box-shadow:0 6px 18px #0004}.cd h3{margin:0 0 10px;font-weight:600}.cd p{color:var(--cdmut)}
+.cd .chip{background:color-mix(in srgb,var(--cdink) 10%,transparent);color:var(--cdink);border-color:color-mix(in srgb,var(--cdink) 22%,transparent);cursor:default;display:inline-block;margin:3px}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+.cal .ch button{background:color-mix(in srgb,var(--cdink) 12%,transparent);border:0;color:var(--cdink);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cg u{text-decoration:none;color:var(--cdmut);font-size:.8rem}.cg b{font-weight:400;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}.cg b.su{color:#ff8a8a}.cg b.td{background:var(--acc);color:var(--accink);font-weight:700}
+.hbx{background:color-mix(in srgb,var(--cdk) 85%,transparent);color:var(--cdink);border-radius:28px}
+.nop [onclick*="doPrint"],.nop [onclick*="'leave'"]{display:none!important}
+@media(min-width:801px) and (max-height:820px){#nav button{padding:7px 14px}#nav{padding:10px 0}#sb{padding-top:14px}}
+.ptt{width:100%}.ptt th,.ptt td{min-width:0;padding:6px 8px}.ptt td.nm{cursor:default;min-width:0;white-space:nowrap}
+.ptt .ptr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px}
+.ptt input{width:auto;min-width:0;background:#fff;color:#1b1b1f;padding:3px 4px}
+.ptt td.tdy,.ptt th.tdy{background:var(--ok)}
+.ptt tbody tr:nth-child(even) td:not(.tdy){background:color-mix(in srgb,var(--pri) 4%,#fff)}
+.ptt tbody tr:nth-child(even) td.nm{background:var(--pale)}
+@media(max-width:800px){
+#app{padding:0}
+#sb{height:100%;height:100dvh;top:0;width:272px;border-radius:0 28px 28px 0;padding-top:max(20px,env(safe-area-inset-top))}
+#top{padding:10px 12px 6px;gap:8px 10px}
+#top h1{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub{display:none}
+#tb{flex:1 1 100%;order:5;flex-wrap:nowrap;gap:8px;justify-content:stretch}
+#tb .btn{flex:1 1 0;min-width:0;margin:0;padding:8px 10px;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tb #meb{flex:1.5 1 0}
+#tb #cs{display:none}body.adm #tb #cs{display:inline;flex:none;font-size:.72rem;max-width:80px;overflow:hidden;text-overflow:ellipsis}#tb #who{flex:none;font-size:.8rem}
+#q{order:9;width:100%}
+.bn2{border-radius:26px;min-height:180px}
+.bn2 .bt{width:54%;padding:16px 8px 16px 16px;gap:6px}
+.bn2 h2{font-size:1.2rem}.bn2 small{font-size:.85rem}
+.bn2 .bi{inset:0 0 0 52%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.dg{grid-template-columns:1fr}main{padding:6px 10px 20px}
+.ptt th,.ptt td{padding:5px 4px;font-size:.85rem}.ptt input{font-size:.8rem;width:92px}
+}
+
+/* dialog box: always light box with dark text, whatever theme is on */
+#m .box{background:#fff;color:#1b1b1f;color-scheme:light}
+#m .box h3,#m .box p,#m .box label,#m .box span{color:#1b1b1f}
+#m .box .note{color:#555}
+#m .box select,#m .box input{background:#fff;color:#1b1b1f;border:1px solid #999}
+#m .box input[type=checkbox]{width:auto}
+/* extra rows (Assembly, Break...) in Period Timetable */
+.ptt tr.xr td.nm{background:#fff1c2}.ptt tr.xr td:not(.nm):not(.tdy){background:#fffaf0}
+.ptt input.xn{width:100%;min-width:110px;text-align:start;font-weight:700}
+.ptt td.np,.ptt th.np{width:1%;white-space:nowrap}.ptt td.np .btn{padding:3px 9px;margin:1px}.ptt td.np .btn:disabled{opacity:.35;cursor:default}.t12{display:inline-flex;align-items:center;gap:1px}.t12 select{width:auto;padding:2px 1px;background:#fff;color:#1b1b1f;border:1px solid #999;border-radius:6px}
+@media print{#pc .ptt th,#pc .ptt td{font-size:15px!important;padding:7px 10px!important}#pc .ptt td.nm{font-size:16px!important}#pc .ptt tr.xr td{background:#fff1c2!important}}
+#nav button.grp{width:100%}#nav button svg.chv{width:18px;height:18px;margin-inline-start:auto;transition:transform .2s}#nav button.grp.op svg.chv{transform:rotate(180deg)}#nav button.grp.gon{color:var(--sbink);font-weight:700}#nav button.sb2{margin-inline-start:20px;padding:8px 12px;font-size:.93rem}#nav button.sb2 svg{width:18px;height:18px}
+#sb .pw{padding:8px 4px 0;opacity:1}.dvb{display:flex;align-items:center;gap:8px;width:100%;border:0;background:color-mix(in srgb,var(--sbink) 9%,transparent);color:var(--sbmut);font:inherit;font-size:.78rem;padding:7px 10px;border-radius:14px;cursor:pointer;text-align:start}.dvb:hover{background:color-mix(in srgb,var(--sbink) 16%,transparent);color:var(--sbink)}.dvb i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--acc);color:#1b1b1f;font:700 .7rem/1 sans-serif;font-style:normal;overflow:hidden}.dvb i img,.dvc .av img{width:100%;height:100%;object-fit:cover}.dvb span{flex:1;min-width:0}.dvc a.em{font-size:.92rem;font-weight:600;color:var(--pri);margin:-6px 0 14px;word-break:break-all}.dvb i img,.dvc .av img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+#dvo{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}.dvc{background:#fff;color:#1b1b1f;border-radius:26px;width:min(340px,100%);padding:26px 22px 20px;text-align:center;box-shadow:0 18px 50px #0006;font-family:var(--ff),sans-serif}.dvc .av{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font:700 2rem/1 sans-serif;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 14px #0003}.dvc h3{margin:4px 0 2px;font-size:1.2rem}.dvc .ds{color:#555;font-size:.88rem;line-height:1.45;margin:0 0 14px}.dvc .rl{display:inline-block;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;color:var(--pri);font-weight:700;margin-bottom:2px}.dvc a.ph{display:block;font-size:1.1rem;font-weight:700;color:#1b1b1f;text-decoration:none;margin:6px 0 12px}.dvc a.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:16px}.dvc a.wa svg{width:20px;height:20px;fill:#fff}.dvc button{margin-top:12px;border:0;background:#eee;color:#1b1b1f;font:inherit;padding:8px 22px;border-radius:14px;cursor:pointer}
+</style>
+</head><body>
+<div id=app><div id=ov onclick="document.body.classList.remove('so')"></div><aside id=sb><div id=sbl></div><nav id=nav></nav><div class=pw><button class=dvb onclick="devCard()" aria-label="Developer contact"><i id=dvi>MK</i><span>Powered by Khuram Bajwa</span></button></div></aside><div id=mn><div id=top><button id=mb aria-label=Menu onclick="document.body.classList.toggle('so')"><i></i><i></i><i></i></button><div id=tw><h1 id=ttl></h1><small id=sub></small></div><input id=q type=search placeholder="Search name…" oninput="QF=this.value.trim();render()"><div id=tb><span id=who></span><span id=cs></span><button class="btn g" id=meb onclick="pickMe()"></button><button class="btn g" id=adb onclick="loginPage()">Admin</button><button class="btn g" onclick="refresh()">Refresh</button></div></div><main><section id=vL></section><section id=pgc></section></main></div></div><div id=pa></div><div id=m></div><style id=pgs></style>
+<script>
+const D0={"school": "School Timetable", "classes": [{"name": "نرسری", "p": 7}, {"name": "اول", "p": 9}, {"name": "دوم", "p": 9}, {"name": "سوم", "p": 9}, {"name": "چہارم", "p": 9}, {"name": "پنجم", "p": 9}, {"name": "جناح", "p": 9}, {"name": "اقبال", "p": 9}, {"name": "ہفتم", "p": 9}, {"name": "ہشتم", "p": 9}, {"name": "نہم رازی", "p": 9}, {"name": "نہم رومی", "p": 9}, {"name": "دہم", "p": 9}], "groups": [{"label": "نہم رازی + رومی", "members": ["نہم رازی", "نہم رومی"]}, {"label": "جناح / اقبال", "members": ["جناح", "اقبال"]}], "subjects": ["ترجمۃ القرآن", "ناظرہ", "اردو", "اردو املاء", "انگلش", "ریاضی", "سائنس", "فزکس", "کیمسٹری", "بائیولوجی", "کمپیوٹر", "اسلامیات", "جنرل نالج", "معاشرتی علوم", "تاریخ جغرافیہ", "زرعی تعلیم", "مطالعہ پاکستان"], "teachers": [{"name": "ماجد علی صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "دہم"], ["کیمسٹری", "دہم"], ["کیمسٹری", "نہم رومی"], null, ["اسلامیات", "نہم رازی"], ["ریاضی", "دہم"], null, ["فزکس", "نہم رازی + رومی"], ["فزکس", "دہم"]]}, {"name": "محمد اکرم صاحب", "alt": true, "cells": [null, null, ["ریاضی", "نہم رازی"], null, null, ["ریاضی", "نہم رومی"], null, null, null]}, {"name": "خضر حیات صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "نہم رازی"], ["انگلش", "نہم رازی"], null, null, ["انگلش", "دہم"], null, ["انگلش", "نہم رومی"], ["انگلش", "دہم"], ["انگلش", "نہم رازی + رومی"]]}, {"name": "رانا محمد صدیق صاحب", "alt": true, "cells": [null, null, ["اردو", "ہفتم"], ["زرعی تعلیم", "ہشتم"], ["تاریخ جغرافیہ", "ہفتم"], ["اسلامیات", "پنجم"], ["اسلامیات", "سوم"], null, null]}, {"name": "محمد منیر صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "نہم رومی"], ["اسلامیات", "نہم رومی"], ["اسلامیات", "ہشتم"], ["کمپیوٹر", "دہم"], ["کمپیوٹر", "نہم رومی"], ["کمپیوٹر", "نہم رازی"], null, null, null]}, {"name": "علی عباس صاحب", "alt": true, "cells": [null, null, ["جنرل نالج", "اول"], ["بائیولوجی", "دہم"], ["بائیولوجی", "نہم رومی"], ["بائیولوجی", "نہم رازی"], ["کیمسٹری", "نہم رازی"], ["اسلامیات", "اول"], ["جنرل نالج", "سوم"]]}, {"name": "ڈاکٹر حمید کمال صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "ہشتم"], ["انگلش", "ہشتم"], null, ["کمپیوٹر", "جناح / اقبال"], ["تاریخ جغرافیہ", "جناح / اقبال"], null, ["تاریخ جغرافیہ", "ہشتم"], null, ["کمپیوٹر", "ہشتم"]]}, {"name": "حامد علی صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "ہفتم"], ["انگلش", "ہفتم"], ["ریاضی", "پنجم"], ["ریاضی", "پنجم"], null, ["ریاضی", "ہشتم"], ["ریاضی", "جناح / اقبال"], ["سائنس", "ہفتم"], null]}, {"name": "عبدالمجید ناظر صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "جناح"], ["انگلش", "جناح"], null, ["ریاضی", "ہفتم"], ["اردو", "ہشتم"], ["ریاضی", "چہارم"], null, ["ریاضی", "چہارم"], ["اسلامیات", "جناح / اقبال"]]}, {"name": "غلام نبی صاحب", "alt": true, "cells": [["ترجمۃ القرآن", "اقبال"], ["انگلش", "اقبال"], ["اردو", "اقبال"], null, ["اردو املاء", "دوم"], ["اردو", "جناح"], ["جنرل نالج", "دوم"], ["معاشرتی علوم", "پنجم"], null]}, {"name": "عثمان ابراہیم صاحب", "alt": true, "cells": [["ناظرہ", "پنجم"], ["انگلش", "پنجم"], ["اردو", "سوم"], null, ["معاشرتی علوم", "چہارم"], ["اردو", "دوم"], null, ["اردو", "سوم"], ["انگلش", "پنجم"]]}, {"name": "فیصل مشتاق صاحب", "alt": true, "cells": [["ناظرہ", "چہارم"], ["انگلش", "چہارم"], ["سائنس", "جناح"], ["سائنس", "چہارم"], null, ["سائنس", "اقبال"], ["سائنس", "پنجم"], null, ["انگلش", "چہارم"]]}, {"name": "معین اختر صاحب", "alt": true, "cells": [["ناظرہ", "سوم"], ["ریاضی", "سوم"], null, ["انگلش", "سوم"], ["انگلش", "سوم"], ["ریاضی", "سوم"], null, ["سائنس", "ہشتم"], ["کمپیوٹر", "ہفتم"]]}, {"name": "فیض احمد صاحب", "alt": true, "cells": [["ناظرہ", "دوم"], ["انگلش", "دوم"], ["انگلش", "دوم"], null, ["اردو", "پنجم"], null, ["اسلامیات", "ہفتم"], ["ریاضی", "دوم"], ["ریاضی", "دوم"]]}, {"name": "وقاص شوکت صاحب", "alt": true, "cells": [["ناظرہ", "اول"], ["انگلش", "اول"], null, ["اردو", "اول"], ["اردو", "اول"], ["ریاضی", "اول"], ["ریاضی", "اول"], null, ["انگلش", "اول"]]}, {"name": "محمد آصف صاحب", "alt": true, "cells": [["ناظرہ", "نرسری"], ["انگلش", "نرسری"], ["انگلش", "نرسری"], ["ریاضی", "نرسری"], ["ریاضی", "نرسری"], ["اردو", "نرسری"], ["اردو", "نرسری"], null, null]}, {"name": "محمد مدثر صاحب", "alt": true, "cells": [null, null, ["مطالعہ پاکستان", "دہم"], ["اردو", "نہم رازی + رومی"], null, null, ["اردو", "دہم"], null, null]}, {"name": "زاہد اقبال صاحب", "alt": true, "cells": [null, null, ["اسلامیات", "چہارم"], ["اسلامیات", "دوم"], ["زرعی تعلیم", "ہفتم"], null, ["اردو", "چہارم"], ["زرعی تعلیم", "جناح / اقبال"], null]}]};
+const SB='https://xtoaxbnalhxqaaeixezf.supabase.co',KEY='sb_publishable_cwJboHif-RGjxo1_JkBqsg_zlbS4tkE',LK='ttapp1';
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DF={app:'School Management System',school:'GHS Arabic Model Kot Khuda Bakhsh',hdr:'GHS Arabic Model Kot Khuda Bakhsh Tehsil Arifwala District Pakpattan EMIS Code 39220015',hm:'Senior Headmaster',ses:'2026-27',tag:'A Great Place For Education'};
+D0.school=DF.school;D0.app=DF.app;D0.classes.forEach((c,i)=>c.id='c'+(i+1));
+const TERMS=[{id:'t1',n:'1st Mid Term',on:true,g:1},{id:'t2',n:'1st End Term',on:false,g:1},{id:'t3',n:'2nd Mid Term',on:false,g:2},{id:'t4',n:'2nd End Term',on:false,g:2}];
+const NM=['محمد علی','احمد رضا','حسن رضا','عمر فاروق','بلال احمد','زین العابدین','عثمان غنی','حمزہ علی','سلمان خالد','ابراہیم خلیل','فہد محمود','ارسلان شفیق','یاسر عرفات','عبداللہ خان','طلحہ سعید','شاہ زیب','دانیال احمد','عدنان اشرف','وقار حسین','فیصل رضا','محمد اسد','زوہیب احمد'];
+const FN=['محمد اکرم','غلام نبی','محمد یوسف','عبدالرحمن','محمد اشرف','نذیر احمد','محمد ارشد','اللہ دتہ','محمد شفیق','عبدالستار','رشید احمد','محمد اقبال','منظور حسین'];
+const seedStu=(c,i)=>[0,1,2].map(j=>({id:'x'+c.id+'_'+j,r:j+1,n:NM[(i*3+j)%NM.length],f:FN[(i*5+j*2)%FN.length]}));
+const HIGH=['نہم رازی','نہم رومی','نہم','دہم'];
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const mkPT=(st,len)=>[...Array(9).keys()].map(i=>[hm(st+i*len),hm(st+(i+1)*len)]),defPT=()=>({n:mkPT(570,40),f:mkPT(570,30)});
+function normS(){
+ if(S.hs){S.school=S.hs;delete S.hs}else if(!S.school||S.school=='School Timetable')S.school=DF.school;
+ if(!S.app||S.app=='Timetable')S.app=DF.app;
+ const used=new Set(S.classes.map(c=>c.id).filter(Boolean));let n=0;
+ S.classes.forEach(c=>{if(!c.id){let id;do{id='c'+(++n)}while(used.has(id));c.id=id;used.add(id)}});
+ S.classes.forEach(c=>{if(c.hi===undefined)c.hi=HIGH.includes(c.name)});
+ if(!S.terms)S.terms=clone(TERMS);if(!S.pt||!S.pt.n||!S.pt.f)S.pt=defPT();if(!Array.isArray(S.px))S.px=[];if(!S.tm)S.tm={};if(!S.tmp)S.tmp={};if(!S.look)S.look={};if(!S.feeCfg)S.feeCfg={year:(S.ses||DF.ses||'2026-27'),due:10,cls:{}};if(!S.feeCfg.cls)S.feeCfg.cls={};CS={}}
+let CS={};
+let S=ld(LK,null);if(!S||!S.teachers)S=clone(D0);normS();
+let D=ld('ttdaily',{date:'',absent:[],over:{}}),SES=ld('ttses',null),mode=SES?'admin':'teacher',cloud='',tm;
+let RS=ld('ttres',{}),DT=ld('ttdirty',{}),OPS=ld('ttops',{}),ME=ld('ttme',''),rt={},PV=ld('ttpv',{staff:[]});if(!PV.staff)PV.staff=[];
+let SC='',SE='',SS='',QF='';
+const G=k=>S[k]||DF[k];
+const $=s=>document.querySelector(s),P=[...Array(9).keys()];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const setC=x=>{cloud=x;const e=$('#cs');if(e)e.textContent=x};
+async function tok(){if(!SES||SES.exp-Date.now()>6e4)return;const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SES.rt})});const j=await r.json();if(!r.ok){SES=null;sv('ttses',null);throw new Error('session')}SES={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,em:SES.em};sv('ttses',SES)}
+async function api(m,p,b,h){await tok();const H={apikey:KEY,'Content-Type':'application/json',...(h||{})};if(SES)H.Authorization='Bearer '+SES.at;const r=await fetch(SB+'/rest/v1/'+p,{method:m,headers:H,body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status);return m=='GET'?r.json():null}
+const push=(id,data)=>{if(!SES&&id.slice(0,4)!='res_')return Promise.resolve(false);setC('Saving…');return api('POST','app_data?on_conflict=id',{id,data,updated_at:new Date().toISOString()},{Prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>{setC('Saved');return true}).catch(()=>{setC('Could not save to cloud');return false})};
+const save=()=>{CS={};sv(LK,S);clearTimeout(tm);tm=setTimeout(()=>push('timetable',S),700)};
+const saveD=()=>{D.date=today();sv('ttdaily',D);push('daily',D)};
+let tp;const svp=()=>{sv('ttpv',PV);clearTimeout(tp);tp=setTimeout(()=>push('private',PV),700)};
+function applyOp(r,o){if(!r.mk)r.mk={};if(!r.stu)r.stu=[];
+ if(o.a=='m'){const m=r.mk[o.s]=r.mk[o.s]||{};(m[o.t]=m[o.t]||{})[o.j]=o.v}
+ else if(o.a=='sa'){const i=r.stu.findIndex(x=>x.id==o.st.id);if(i<0)r.stu.push(clone(o.st));else r.stu[i]=clone(o.st)}
+ else if(o.a=='sd'){r.stu=r.stu.filter(x=>x.id!=o.s);delete r.mk[o.s];r.stu.sort((x,y)=>x.r-y.r).forEach((x,i)=>x.r=i+1)}
+ else if(o.a=='fee'){const s=r.stu.find(x=>x.id==o.id);if(s)s.fee=clone(o.fee)}}
+function op(c,o){applyOp(R(c),o);(OPS[c.id]=OPS[c.id]||[]).push(o);sv('ttres',RS);sv('ttops',OPS);clearTimeout(rt[c.id]);rt[c.id]=setTimeout(()=>pushR(c.id),900)}
+async function pushR(k){const ops=(OPS[k]||[]).slice();if(!ops.length&&!DT[k])return;
+ let base=null;
+ if(ops.length){try{const r=await api('GET','app_data?id=eq.res_'+k+'&select=data');if(r.length&&r[0].data)base=clone(r[0].data)}catch(e){setC('Could not save to cloud');return}}
+ if(base)ops.forEach(o=>applyOp(base,o));else base=RS[k];
+ if(!base)return;
+ const ok=await push('res_'+k,base);
+ if(ok){RS[k]=base;delete DT[k];sv('ttdirty',DT);OPS[k]=(OPS[k]||[]).slice(ops.length);(OPS[k]).forEach(o=>applyOp(RS[k],o));if(!OPS[k].length)delete OPS[k];sv('ttops',OPS);sv('ttres',RS);if(OPS[k])rt[k]=setTimeout(()=>pushR(k),900)}}
+const h53=(s,q=0)=>{let a=0xdeadbeef^q,b=0x41c6ce57^q;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return String(4294967296*(2097151&b)+(a>>>0))};
+let PVG=false;
+function syncPins(){if(!SES||!PVG)return;const P2={};S.teachers.forEach(t=>{const y=((PV.staff.find(x=>x.n==t.name)||{}).dob||'').match(/\d{4}/);if(y)P2[t.name]=h53(t.name+'|'+y[0])});if(JSON.stringify(P2)!=JSON.stringify(S.pins||{})){S.pins=P2;save()}}
+async function pull(){try{const rows=await api('GET','app_data?select=id,data');let has=false;
+ rows.forEach(r=>{const i=r.id;
+  if(i=='timetable'&&r.data&&r.data.teachers){S=r.data;normS();sv(LK,S);has=true}
+  else if(i=='daily'){D=r.data;sv('ttdaily',D)}
+  else if(i=='private'&&SES&&r.data){PV=r.data;if(!PV.staff)PV.staff=[];sv('ttpv',PV);PVG=true}
+  else if(i=='font'){try{r.data&&r.data.d?localStorage.setItem('ttfont',JSON.stringify(r.data.d)):localStorage.removeItem('ttfont')}catch(e){}}
+  else if(i.slice(0,4)=='res_'){const k=i.slice(4);if(!DT[k]&&!(OPS[k]||[]).length&&r.data)RS[k]=r.data}});
+ sv('ttres',RS);look();fontCSS();syncPins();new Set(Object.keys(DT).concat(Object.keys(OPS))).forEach(pushR);
+ if(!has&&SES)push('timetable',S);else setC('Connected');return true}catch(e){if(!SES&&mode=='admin')mode='teacher';setC('Offline (showing last saved data)');return false}}
+const members=l=>{const g=S.groups.find(g=>g.label==l);return g?g.members:[l]};
+const opts=()=>S.classes.map(c=>c.name).concat(S.groups.map(g=>g.label));
+const head=f=>'<tr><th>'+f+'</th>'+P.map(p=>'<th>'+(p+1)+'</th>').join('')+'</tr>';
+const PT={home:'Home',tt:'Teacher Timetable',cl:'Class Timetable',pt:'Period Timetable',alt:'Alternate Periods',staff:'Staff',stu:'Classes & Students',rs:'Result Sheet',rc:'Result Card',tm:'Test Maker',fee:'Fee Sheet',fv:'Fee Vouchers',slips:'Teacher Slips',leave:'Leave Forms',setup:'Setup'},ADM=['slips','leave','setup','fee','fv'],GR=[['tmt','Timetable','cl',['tt','cl','pt','alt']],['exm','Examination','rs',['rs','rc','tm']],['acc','Fees','fee',['fee','fv']]],OG={};
+let pg=location.hash.slice(1)||'home';
+function go(p){document.body.classList.remove('so');GR.forEach(g=>{if(g[3].includes(p))delete OG[g[0]]});QF='';const q=$('#q');if(q)q.value='';if(location.hash=='#'+p){pg=p;render()}else location.hash=p;scrollTo(0,0);if(['rs','rc','stu','tm'].includes(p))pull().then(()=>{if(pg==p&&!/INPUT|SELECT/.test(document.activeElement.tagName))render()})}
+window.addEventListener('hashchange',()=>{pg=location.hash.slice(1)||'home';if(mode!='login')render()});
+function modal(t,body,ok,extra){const m=$('#m');m.innerHTML='<div class=box><h3>'+t+'</h3>'+body+'<p><button class=btn id=ok>Save</button> '+(extra||'')+' <button class="btn g" onclick="closeM()">Close</button></p></div>';m.style.display='flex';$('#ok').onclick=()=>{ok();closeM();save();render()}}
+const closeM=()=>{$('#m').style.display='none'};
+const sel=(id,arr,v)=>'<select id='+id+'><option value="">—</option>'+arr.map(x=>'<option'+(x==v?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+
+/* HOME */
+const NOP=!!(window.NOPRINT||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()));
+if(NOP)document.documentElement.classList.add('nop');
+const IC2={home:'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z',setup:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',out:'M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z'};
+let CM=0;
+const stuCount=()=>S.classes.filter(c=>!c.hi).reduce((a,c)=>a+(RS[c.id]&&RS[c.id].stu?RS[c.id].stu.length:0),0);
+function calHTML(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+CM,1),f=d.getDay(),L=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();let c='';for(let i=0;i<f;i++)c+='<i></i>';
+ for(let k=1;k<=L;k++){const w=(f+k-1)%7,t=CM==0&&k==n.getDate();c+='<b class="'+(t?'td':w==0?'su':'')+'">'+k+'</b>'}
+ return'<div class=cal><div class=ch><button onclick="CM--;render()">‹</button><span>'+d.toLocaleString('en',{month:'long'})+' '+d.getFullYear()+'</span><button onclick="CM++;render()">›</button></div><div class=cg>'+['S','M','T','W','T','F','S'].map(x=>'<u>'+x+'</u>').join('')+c+'</div></div>'}
+function upB(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>450000&&q>.4){q-=.1;u=c.toDataURL('image/jpeg',q)}S.banner=u;save();render()};im.src=r.result};r.readAsDataURL(f)}
+
+const IC={
+pt:'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+tt:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+cl:'M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z',
+alt:'M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z',
+staff:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+stu:'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z',
+rs:'M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z',
+rc:'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+slips:'M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z',
+leave:'M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z',
+fee:'M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z',
+fv:'M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z'};
+function rHome(){const adm=mode=='admin',ab=plan().ab;
+ const B=[['tt','Teacher Timetable'],['cl','Class Timetable'],['alt','Alternate Periods'],['staff','Staff'],['stu','Classes & Students'],['rs','Result Sheet'],['rc','Result Card'],['tm','Test Maker']];
+ if(adm&&!NOP)B.push(['slips','Teacher Slips'],['leave','Leave Forms']);
+ if(adm)B.push(['fee','Fee Sheet'],['fv','Fee Vouchers']);
+ const st=[['Teachers',S.teachers.length,'staff'],['Students',stuCount(),'stu'],['Classes',S.classes.length,'cl'],['Subjects',S.subjects.length,'rs'],['Absent today',ab.length,'alt']];
+ const ic=k=>'<svg viewBox="0 0 24 24"><path d="'+IC[k]+'"/></svg>';
+ return '<div class=bn2><div class=bt><h2>'+esc(S.bt||S.school)+'</h2><small>'+today()+'</small></div><div class=bi'+(S.banner?' style="background-image:url(\''+S.banner+'\')"':'')+'></div></div>'
+ +'<div class=sts>'+st.map(x=>'<button class=stc onclick="go(\''+x[2]+'\')"><i>'+ic(x[2])+'</i><div><b>'+x[1]+'</b><span>'+x[0]+'</span></div></button>').join('')+'</div>'
+ +'<div class=dg><div class=cd>'+calHTML()+'</div><div class=cd><h3>Absent teachers today</h3>'+(ab.length?ab.map(a=>'<span class=chip>'+esc(a)+'</span>').join(''):'<p>No absent teacher today.</p>')+'</div></div>'
+ +''}
+
+/* TIMETABLE */
+function rTeachers(){
+ const E=mode=='admin';
+ let h='<div class=wrap><table>'+head('Teacher');
+ S.teachers.forEach((t,i)=>{if(QF&&!t.name.includes(QF))return;h+='<tr><td class=nm'+(E?' onclick="tEdit('+i+')"':' style="cursor:default"')+'>'+(i+1)+'. '+esc(t.name)+'</td>'+P.map(p=>{const c=t.cells[p],a=E?' onclick="cEdit('+i+','+p+')"':'';return c?'<td class="'+(E?'e':'')+'"'+a+'><span class=s>'+esc(c[0])+'</span><br>'+esc(c[1])+'</td>':'<td class="'+(E?'e ':'')+'f"'+a+'>—</td>'}).join('')+'</tr>'});
+ return h+'</table></div>'+(E?'<button class=btn onclick="tAdd()">+ Add teacher</button> ':'')+'<button class=btn onclick="doPrint()">Print</button>'+(E?'<p class=note>Tap a cell to change its subject and class. Tap a teacher name to rename or remove.</p>':'');
+}
+function cEdit(i,p){const t=S.teachers[i],c=t.cells[p]||['',''];
+ modal(esc(t.name)+' - Period '+(p+1),'<label>Subject</label>'+sel('fs',S.subjects,c[0])+'<label>Class</label>'+sel('fc',opts(),c[1]),()=>{const a=$('#fs').value,b=$('#fc').value;t.cells[p]=(a||b)?[a,b]:null},'<button class="btn r" onclick="S.teachers['+i+'].cells['+p+']=null;closeM();save();render()">Clear</button>')}
+function tEdit(i){const t=S.teachers[i];
+ modal('Teacher','<label>Name</label><input id=fn value="'+esc(t.name)+'"><label><input type=checkbox id=fa style="width:auto" '+(t.alt!==false?'checked':'')+'> Can take alternate periods when a teacher is absent</label>',()=>{const n=$('#fn').value.trim(),o=t.name;if(n&&n!=o){t.name=n;PV.staff.forEach(x=>{if(x.n==o)x.n=n});svp();PVG=true;syncPins();if(ME==o){ME=n;sv('ttme',ME)}}t.alt=$('#fa').checked},'<button class="btn r" onclick="if(confirm(\'Remove this teacher?\')){S.teachers.splice('+i+',1);closeM();save();render()}">Remove</button>')}
+function tAdd(){S.teachers.push({name:'نیا استاد',alt:true,cells:Array(9).fill(null)});save();render();tEdit(S.teachers.length-1)}
+function rClasses(){
+ let h='<div class=wrap><table>'+head('Class');
+ S.classes.forEach(c=>{let a='<tr><td class=nm style="cursor:default" rowspan=2>'+esc(c.name)+'</td>',b='<tr class=sub-row>';
+  P.forEach(p=>{
+   if(p>=c.p){a+='<td class=f rowspan=2>—</td>';return}
+   const ts=S.teachers.filter(t=>t.cells[p]&&members(t.cells[p][1]).includes(c.name));
+   if(!ts.length){a+='<td class=g rowspan=2>Empty</td>';return}
+   const k=ts.length>1?' mu':'';
+   a+='<td class="s'+k+'">'+ts.map(t=>esc(t.cells[p][0])).join(' / ')+'</td>';
+   b+='<td class="'+k+'">'+ts.map(t=>esc(t.name)).join(' / ')+'</td>'});
+  h+=a+'</tr>'+b+'</tr>'});
+ return h+'</table></div><button class=btn onclick="doPrint()">Print</button><p class=note>Red "Empty" = no teacher is assigned to that class in that period. Blue cell = two teachers in the same period (separate groups).</p>';
+}
+function plan(){
+ const ab=(D.date==today()?D.absent:[]).filter(n=>S.teachers.some(t=>t.name==n)),load={},res={};
+ for(const p of P){const used=new Set();
+  for(const a of ab){const t=S.teachers.find(x=>x.name==a),c=t.cells[p];if(!c)continue;
+   let pick=D.over[a+'|'+p]||'',auto='',best=1e9;
+   S.teachers.forEach(x=>{if(ab.includes(x.name)||x.alt===false||x.cells[p]||used.has(x.name))return;const l=load[x.name]||0;if(l<best){best=l;auto=x.name}});
+   const fin=pick||auto;if(fin){used.add(fin);load[fin]=(load[fin]||0)+1}
+   res[a+'|'+p]={c,auto,fin}}}
+ return{ab,res}}
+function rAbsent(){
+ const E=mode=='admin',{ab,res}=plan();let h='';
+ if(E){h+='<h2>Select absent teachers (tap a name)</h2><div class=chips>'+S.teachers.map((t,i)=>'<span class="chip'+(ab.includes(t.name)?' on':'')+'" onclick="tgl('+i+')">'+esc(t.name)+'</span>').join('')+'</div>';if(!ab.length)h+='<p class=note>Select a teacher and the alternates will be assigned automatically.</p>'}
+ else h+='<h2>Alternate periods today ('+today()+')</h2>'+(ab.length?'':'<p class=note>No absent teachers and no alternate arrangements today.</p>');
+ const duty={};
+ ab.forEach(a=>{
+  h+='<h2>'+esc(a)+'</h2><div class=wrap><table>'+head('')+'<tr><td class=nm style="cursor:default">Class / Subject</td>'+P.map(p=>{const r=res[a+'|'+p];return r?'<td><span class=s>'+esc(r.c[0])+'</span><br>'+esc(r.c[1])+'</td>':'<td class=f>—</td>'}).join('')+'</tr><tr><td class=nm style="cursor:default">Alternate teacher</td>'+P.map(p=>{
+   const r=res[a+'|'+p];if(!r)return'<td class=f></td>';
+   if(r.fin)(duty[r.fin]=duty[r.fin]||[]).push([p,r.c,a]);
+   const body=E?'<select onchange="ov(\''+p+'\','+S.teachers.findIndex(t=>t.name==a)+',this.value)"><option value="">'+(r.auto?'Auto: '+esc(r.auto):'No free teacher')+'</option>'+S.teachers.map(t=>'<option'+(D.over[a+'|'+p]==t.name?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select>':esc(r.fin||'No free teacher');
+   return'<td class="'+(r.fin?'ok':'g')+'">'+body+'</td>'}).join('')+'</tr></table></div>'});
+ const names=Object.keys(duty);
+ if(names.length){h+='<h2>Alternate duty list</h2><div class="wrap l"><table><tr><th>Teacher</th><th>Alternate periods</th></tr>'+names.map(n=>'<tr><td class=nm style="cursor:default">'+esc(n)+'</td><td style="text-align:left">'+duty[n].sort((x,y)=>x[0]-y[0]).map(d=>'Period '+(d[0]+1)+': '+esc(d[1][0])+' - '+esc(d[1][1])+' (for '+esc(d[2])+')').join('<br>')+'</td></tr>').join('')+'</table></div><button class=btn onclick="doPrint()">Print</button>'}
+ return h+(E&&ab.length?'<button class="btn big" onclick="go(\'leave\')">Open leave forms (print)</button>':'')+(E?'<p class=note>The alternate is a teacher who is free in that period, not absent, and has taken the fewest alternate periods today. To change it, pick another teacher from the cell.</p>':'');
+}
+function rSlips(){
+ const T=S.teachers.filter(t=>t.name),cards=T.map(t=>{const n=t.cells.filter(Boolean).length;
+  return'<div class=slip><div class=sph><b>'+esc(t.name)+'</b><span>'+esc(S.school)+' | Total periods: '+n+'</span></div><table>'+head('Period')+'<tr><td class=nm style="cursor:default">Subject / Class</td>'+P.map(p=>{const c=t.cells[p];return c?'<td><span class=s>'+esc(c[0])+'</span><br>'+esc(c[1])+'</td>':'<td class=f>—</td>'}).join('')+'</tr></table></div>'});
+ let h='<button class="btn np" onclick="doPrint()">Print (4 teachers per page)</button><p class="note np">One slip per teacher, 4 per page. Prints on A4 paper in Landscape, 4 slips on each page.</p>';
+ for(let i=0;i<cards.length;i+=4)h+='<div class=pg>'+cards.slice(i,i+4).join('')+'</div>';
+ return h;
+}
+function tgl(i){if(D.date!=today())D={date:today(),absent:[],over:{}};const n=S.teachers[i].name,k=D.absent.indexOf(n);k<0?D.absent.push(n):D.absent.splice(k,1);D.over={};saveD();render()}
+function ov(p,i,v){const a=S.teachers[i].name;if(v)D.over[a+'|'+p]=v;else delete D.over[a+'|'+p];saveD();render()}
+const dd=()=>D.dated||today().split('-').reverse().join('-');
+function fi(i,k,v){const a=S.teachers[i].name;D.info=D.info||{};(D.info[a]=D.info[a]||{})[k]=v;saveD()}
+function formsHTML(E){const {ab,res}=plan(),I=D.info||{};
+ return ab.map(a=>{const i=S.teachers.findIndex(t=>t.name==a),g=k=>{const v=(I[a]||{})[k]??(k=='d'?((PV.staff.find(x=>x.n==a)||{}).ds||''):'');return E?'<input class=fi value="'+esc(v)+'" onchange="fi('+i+',\''+k+'\',this.value)">':esc(v)};
+  let rows='';for(let p=0;p<9;p++){const r=res[a+'|'+p];rows+='<tr class=dr><td>'+(p+1)+'</td><td>'+(p+1)+'</td><td class=u>'+(r?esc(r.c[0])+' - '+esc(r.c[1]):'')+'</td><td class=u>'+(r?esc(r.fin||''):'')+'</td><td></td><td></td></tr>'}
+  return '<div class=lf><table><tr><th colspan=6 class=t1>'+(S.logo?'<img class=fl src="'+S.logo+'">':'')+'Application for leave</th></tr><tr><th colspan=6 class=t2>'+esc(G('hdr'))+'</th></tr><tr><th>Name &amp; Designation</th><th>Reason for Leave</th><th>Required Leaves</th><th>Previous Availed Leaves</th><th>Remaining Leaves</th><th>Sign of Applicant</th></tr><tr class=tall><td><b class=u>'+esc(a)+'</b><br>'+g('d')+'</td><td>'+g('r')+'</td><td>'+g('q')+'</td><td>'+g('v')+'</td><td>'+g('m')+'</td><td></td></tr><tr class=sp><td colspan=6></td></tr><tr><th colspan=6 class=t1>Alternative Time Table</th></tr><tr><th>Sr #</th><th>Period #</th><th>Subject</th><th>Alternative Teacher</th><th>Signature</th><th>Remarks</th></tr>'+rows+'<tr class=ft><td colspan=2>Dated: '+esc(dd())+'</td><td></td><td colspan=3 class=hm>'+esc(G('hm'))+'<br>'+esc(G('school'))+'</td></tr></table></div>'}).join('')}
+function rLeave(){const {ab}=plan();
+ return ab.length?'<button class="btn big" onclick="doPrint()">Print / Save PDF ('+ab.length+' page'+(ab.length>1?'s':'')+', one per absent teacher)</button><label class=lb>Dated <input value="'+esc(dd())+'" onchange="D.dated=this.value;saveD();render()"></label><p class=note>Fill the dotted boxes (designation, reason, leaves). Alternate teachers come from the "Alternate Periods" page.</p><div class=lfs>'+formsHTML(true)+'</div>':'<p class=note>First select the absent teachers in "Alternate Periods". One leave form page is made for each absent teacher.</p>'}
+
+/* STAFF (names come from the timetable) */
+const SF=[['f','Father name'],['ds','Designation'],['dob','Date of birth','date'],['q','Qualification'],['doj','Date of entry in service','date'],['cnic','CNIC'],['ph','Phone'],['ad','Address']];
+const fd=s=>s?s.split('-').reverse().join('-'):'',sfrec=n=>PV.staff.find(x=>x.n==n)||{};
+function rStaff(){const E=mode=='admin',L=S.teachers.map((t,i)=>[t,i]).filter(x=>!QF||x[0].name.includes(QF)),uq=a=>[...new Set(a.filter(Boolean))].join('، ');
+ if(!E)return'<h2 class=pt>Staff - '+esc(S.school)+'</h2><div class="wrap l"><table><tr><th>#</th><th>Name</th><th>Periods per day</th><th>Subjects</th><th>Classes</th></tr>'+L.map(([t,i])=>'<tr><td>'+(i+1)+'</td><td class="n u">'+esc(t.name)+'</td><td>'+t.cells.filter(Boolean).length+'</td><td class="n u">'+esc(uq(t.cells.map(c=>c&&c[0])))+'</td><td class="n u">'+esc(uq(t.cells.map(c=>c&&c[1])))+'</td></tr>').join('')+'</table></div><button class=btn onclick="doPrint()">Print list</button>';
+ return'<h2 class=pt>Staff Register - '+esc(S.school)+'</h2><p class=note>Names come from the timetable. Tap Edit to fill in the other details. The year of birth is also the PIN of the teacher for entering marks / students.</p><button class="btn g" onclick="doPrint()">Print list</button><div class="wrap l"><table><tr><th>#</th><th>Name</th>'+SF.map(f=>'<th>'+f[1]+'</th>').join('')+'<th class=np></th></tr>'+L.map(([t,i])=>{const x=sfrec(t.name);return'<tr><td>'+(i+1)+'</td><td class="n u">'+esc(t.name)+'</td>'+SF.map(f=>'<td class=n>'+esc(f[2]?fd(x[f[0]]):x[f[0]])+'</td>').join('')+'<td class=np><button class="btn g" onclick="sfEdit('+i+')">Edit</button></td></tr>'}).join('')+'</table></div>'}
+function sfEdit(i){const t=S.teachers[i],x=sfrec(t.name);modal('Staff details - '+esc(t.name),SF.map(f=>'<label>'+f[1]+'</label><input id=sf_'+f[0]+' '+(f[2]?'type=date ':'')+'value="'+esc(x[f[0]]||'')+'">').join(''),()=>{let r=PV.staff.find(y=>y.n==t.name);if(!r){r={n:t.name};PV.staff.push(r)}SF.forEach(f=>r[f[0]]=$('#sf_'+f[0]).value.trim());svp();PVG=true;syncPins()})}
+/* ---------- STUDENTS / MARKS (data helpers) ---------- */
+const NOD='<p class=note>No classes yet. Admin can add classes in Setup.</p>';
+const gr=p=>p>=.8?'A+':p>=.7?'A':p>=.6?'B':p>=.5?'C':p>=.4?'D':p>=.33?'E':'F';
+const fmt=v=>Math.round(v*100)/100,pct=p=>Math.round(p*1000)/10+'%';
+const RC=()=>S.classes.filter(c=>!c.hi);
+const cur=()=>RC().find(c=>c.id==SC)||RC()[0];
+const inch=c=>S.teachers.filter(t=>{const x=t.cells[0];return x&&members(x[1]).includes(c.name)});
+const canStu=c=>mode=='admin'||(!!ME&&inch(c).some(t=>t.name==ME));
+function mySubs(c){if(mode=='admin')return csub(c);const t=S.teachers.find(x=>x.name==ME);if(!t)return[];return csub(c).filter(j=>t.cells.some(x=>x&&x[0]==j&&members(x[1]).includes(c.name)))}
+function pickMe(){modal('Select your name','<p class=note>Choose your name and type your PIN (your year of birth, e.g. 1992). Then you can enter marks for your own subjects. The class incharge (teacher of Period 1) can add/remove students of his class.</p>'+sel('fme',S.teachers.map(t=>t.name),ME)+'<label>PIN (year of birth)</label><input id=fpin type=password inputmode=numeric maxlength=4 autocomplete=off>',()=>{const n=$('#fme').value,pin=$('#fpin').value.trim();if(!n)return;
+ if(!(S.pins&&S.pins[n])){alert('Your date of birth is not entered in the Staff data yet. Please ask the admin to enter it.');return}
+ if(S.pins[n]!=h53(n+'|'+pin)){alert('Wrong PIN. Use your year of birth, for example 1992.');setTimeout(pickMe,50);return}
+ ME=n;sv('ttme',ME);const c=RC().find(x=>inch(x).some(t=>t.name==ME));if(c)SC=c.id},ME?'<button class="btn r" onclick="ME=\'\';sv(\'ttme\',\'\');closeM();render()">Not me</button>':'')}
+function R(c){if(!RS[c.id]){const i=D0.classes.findIndex(x=>x.id==c.id);RS[c.id]={stu:i>=0?seedStu(c,i):[],mk:{}}}return RS[c.id]}
+const stl=c=>c?[...R(c).stu].sort((a,b)=>a.r-b.r):[];
+function csub(c){if(CS[c.id])return CS[c.id];const set=new Set();S.teachers.forEach(t=>t.cells.forEach(x=>{if(x&&x[0]&&members(x[1]).includes(c.name))set.add(x[0])}));return CS[c.id]=[...set].sort((a,b)=>S.subjects.indexOf(a)-S.subjects.indexOf(b))}
+const mv0=(c,s,t,j)=>{const v=((R(c).mk[s.id]||{})[t]||{})[j];return v==null||v===''?null:+v};
+const has=(c,s,t)=>csub(c).some(j=>mv0(c,s,t,j)!=null);
+const tmv=(c,t,j)=>{const v=((S.tm[c.id]||{})[t]||{})[j];return v==null||v===''?0:+v};
+const grd=(a,b)=>b?gr(a/b):'';
+const sums=(c,s,t)=>{let o=0,tt=0;csub(c).forEach(j=>{o+=mv0(c,s,t,j)||0;tt+=tmv(c,t,j)});return[o,tt]};
+const agg=(c,s,ts)=>{let o=0,t=0;ts.forEach(x=>{const r=sums(c,s,x);o+=r[0];t+=r[1]});return[o,t]};
+const hasD=(c,s,ts)=>ts.some(t=>has(c,s,t));
+const rank=(c,s,ts)=>hasD(c,s,ts)?1+stl(c).filter(x=>hasD(c,x,ts)&&agg(c,x,ts)[0]>agg(c,s,ts)[0]).length:'';
+const ET=()=>S.terms.filter(t=>t.on);
+const tname=t=>(S.terms.find(x=>x.id==t)||{}).n||'';
+function groupsOf(){const g={};ET().forEach(t=>{(g[t.g||1]=g[t.g||1]||[]).push(t)});return Object.keys(g).sort().map(k=>g[k])}
+function exOpts(){const o=ET().map(t=>[t.id,t.n]),gs=groupsOf();gs.forEach(g=>{if(g.length>1)o.push(['g'+(g[0].g||1),'Combined: '+g.map(t=>t.n).join(' + ')])});if(gs.length>1)o.push(['all','Annual (all exams together)']);return o}
+const termsOf=code=>code=='all'?ET().map(t=>t.id):/^g\d/.test(code)?ET().filter(t=>'g'+(t.g||1)==code).map(t=>t.id):[code];
+const csel=x=>'<div class=row><label class=lb>Class <select onchange="SC=this.value;SS=\'\';render()">'+RC().map(c=>'<option value="'+c.id+'"'+(c.id==cur().id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label>'+(x||'')+'</div>';
+function esel(){const o=exOpts();if(!o.some(x=>x[0]==SE))SE=o.length?o[0][0]:'';return'<label class=lb>Exam <select onchange="SE=this.value;render()">'+o.map(x=>'<option value="'+x[0]+'"'+(x[0]==SE?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></label>'}
+const NOT='<p class=note>No exam is switched on yet. Admin can turn on exams in Setup.</p>';
+
+/* ---------- CLASSES & STUDENTS ---------- */
+const stForm=s=>'<label>Roll no</label><input id=fr type=number value="'+s.r+'"><label>Student name</label><input id=fn class=u value="'+esc(s.n)+'"><label>Father name</label><input id=ff class=u value="'+esc(s.f)+'">';
+function rStu(){const c=cur();if(!c)return NOD;
+ const E=canStu(c),ic=inch(c).map(t=>t.name),L=stl(c).filter(s=>!QF||s.n.includes(QF));
+ const msg='<p class=note>Class incharge: <b class=u>'+(esc(ic.join('، '))||'not set (no teacher in Period 1)')+'</b>.'+(E?'':' Only the class incharge can add, edit or remove students of this class.'+(mode!='admin'&&!ME?' Select your teacher name at the top first.':''))+'</p>';
+ return csel((E?'<button class=btn onclick="stAdd()">+ Add student</button>':'')+'<button class="btn g" onclick="doPrint()">Print list</button>')+msg+'<h2 class=pt>Class '+esc(c.name)+' - '+stl(c).length+' students</h2><div class="wrap l"><table><tr><th>Roll</th><th>Student name</th><th>Father name</th>'+(E?'<th class=np></th>':'')+'</tr>'+L.map(s=>'<tr><td>'+s.r+'</td><td class="n u">'+esc(s.n)+'</td><td class="n u">'+esc(s.f)+'</td>'+(E?'<td class=np><button class="btn g" onclick="stEdit(\''+s.id+'\')">Edit / Remove</button></td>':'')+'</tr>').join('')+'</table></div><p class=note>Subjects of this class (from the timetable): <span class=u>'+esc(csub(c).join('، ')||'none yet')+'</span></p>'}
+function stAdd(){const c=cur();if(!canStu(c))return;const mx=stl(c).reduce((a,s)=>Math.max(a,s.r),0),s={id:'u'+Date.now().toString(36),r:mx+1,n:'',f:''};modal('Add student',stForm(s),()=>{s.r=+$('#fr').value||s.r;s.n=$('#fn').value.trim();s.f=$('#ff').value.trim();if(s.n)op(c,{a:'sa',st:s})})}
+function stEdit(id){const c=cur();if(!canStu(c))return;const s=R(c).stu.find(x=>x.id==id);modal('Edit student',stForm(s),()=>{const st={id:s.id,r:+$('#fr').value||s.r,n:$('#fn').value.trim()||s.n,f:$('#ff').value.trim()};if(s.fee)st.fee=clone(s.fee);op(c,{a:'sa',st})},'<button class="btn r" onclick="stDel(\''+id+'\')">Remove</button>')}
+function stDel(id){const c=cur();if(!canStu(c)||!confirm('Remove this student and the marks entered for him/her?'))return;op(c,{a:'sd',s:id});closeM();render()}
+
+/* ---------- RESULT SHEET (marks are typed directly here) ---------- */
+function sheetHTML(c,code,ed){
+ const ids=termsOf(code),single=ids.length==1,E=ed&&single,subs=csub(c),L=stl(c),mine=E?mySubs(c):[];
+ const title=single?esc(tname(ids[0]))+' Examinations - Session '+esc(G('ses')):(code=='all'?'Annual Result':'Combined Result')+' ('+ids.map(i=>esc(tname(i))).join(' + ')+') - Session '+esc(G('ses'));
+ let h='<div class=sh><div class=hd>'+(S.logo?'<img src="'+S.logo+'">':'')+'<div class=tt><b>'+esc(G('school'))+'</b><span>'+title+'</span><span class=b2>Marks Sheet - Class '+esc(c.name)+'</span></div></div><table class=mt><tr><th rowspan=2>#</th><th rowspan=2>Student Name</th><th rowspan=2>Father\'s Name</th>'+subs.map(j=>'<th class=u>'+esc(j)+'</th>').join('')+'<th rowspan=2>Total Marks</th><th rowspan=2>Obtained Marks</th><th rowspan=2>%age</th><th rowspan=2>Grade</th><th rowspan=2>Position</th></tr><tr class=tmr>'+subs.map((j,k)=>{const v=ids.reduce((a,t)=>a+tmv(c,t,j),0);return E&&mode=='admin'?'<td><input type=number min=0 step=any placeholder="T.M." value="'+(v||'')+'" onchange="stm('+k+',this.value)"></td>':'<td>'+(v?fmt(v):'-')+'</td>'}).join('')+'</tr>';
+ L.forEach(s=>{const[o,t]=agg(c,s,ids),d=hasD(c,s,ids)&&t>0,p=t?o/t:0;
+  h+='<tr><td>'+s.r+'</td><td class="n u">'+esc(s.n)+'</td><td class="n u">'+esc(s.f)+'</td>'+subs.map((j,k)=>E&&mine.includes(j)?'<td><input type=number min=0 step=any data-k='+k+' value="'+(mv0(c,s,ids[0],j)??'')+'" onchange="mvs(\''+s.id+'\','+k+',this.value)" onkeydown="kd(event,this)"></td>':single?'<td'+(E?' class=ro':'')+'>'+(mv0(c,s,ids[0],j)??'')+'</td>':'<td>'+(d?fmt(ids.reduce((a,x)=>a+(mv0(c,s,x,j)||0),0)):'')+'</td>').join('')+'<td id=T'+s.id+'>'+(t?fmt(t):'')+'</td><td id=O'+s.id+'>'+(d?fmt(o):'')+'</td><td id=P'+s.id+'>'+(d?pct(p):'')+'</td><td id=G'+s.id+'>'+(d?gr(p):'')+'</td><td id=R'+s.id+'>'+rank(c,s,ids)+'</td></tr>'});
+ return h+'</table></div>'}
+function rRs(){const c=cur();if(!c)return NOD;if(!ET().length)return NOT;
+ const e=esel(),bar=csel(e+'<button class=btn onclick="doPrint()">Print result sheet</button>'),ids=termsOf(SE),single=ids.length==1;
+ if(!stl(c).length)return bar+'<p class=note>No students in this class. Add students in "Classes & Students".</p>';
+ return bar+'<p class=note>'+(single?'Type marks in the boxes (press Enter to go to the next student). They are saved automatically. Leave a box empty if the student was absent. '+(mode=='admin'?'Total marks of each subject are entered by admin in the top black row.':(ME?(mySubs(c).length?'You ('+esc(ME)+') can enter marks only for: <b class=u>'+esc(mySubs(c).join('، '))+'</b>. Grey boxes belong to other teachers.':'You ('+esc(ME)+') do not teach this class, so this sheet is read-only for you.'):'Select your teacher name at the top to enter marks.')):'This combined sheet is calculated automatically. Enter marks in a single exam.')+'</p><div class=lfs>'+sheetHTML(c,SE,true)+'</div>'}
+function stm(k,v){if(mode!='admin')return;const c=cur(),j=csub(c)[k],t=termsOf(SE)[0];((S.tm[c.id]=S.tm[c.id]||{})[t]=S.tm[c.id][t]||{})[j]=v===''?null:+v;save();calc()}
+function mvs(sid,k,v){const c=cur(),j=csub(c)[k],t=termsOf(SE)[0];if(!mySubs(c).includes(j)){render();return}op(c,{a:'m',s:sid,t,j,v:v===''?null:+v});calc()}
+function kd(e,el){if(e.key!='Enter')return;e.preventDefault();const a=[...document.querySelectorAll('input[data-k="'+el.dataset.k+'"]')],n=a[a.indexOf(el)+1]||a[0];n.focus();n.select()}
+function calc(){const c=cur(),ids=termsOf(SE);if(!c)return;stl(c).forEach(s=>{const[o,t]=agg(c,s,ids),d=hasD(c,s,ids)&&t>0,p=t?o/t:0;[['T',t?fmt(t):''],['O',d?fmt(o):''],['P',d?pct(p):''],['G',d?gr(p):''],['R',rank(c,s,ids)]].forEach(([k,v])=>{const e=$('#'+k+s.id);if(e)e.textContent=v})})}
+
+/* ---------- RESULT CARD ---------- */
+function cardHTML(c,s){
+ const ts=ET();if(!ts.length)return'';
+ const ids=ts.map(t=>t.id),subs=csub(c),pc=(a,b)=>b?pct(a/b):'';
+ const blocks=groupsOf().map(g=>{
+  const gi=g.map(t=>t.id),two=g.length>1;
+  const top=g.map(t=>'<th colspan=6 class=th>'+esc(t.n)+'</th>').join('')+(two?'<th colspan=3 class=th>Combined</th>':'');
+  const sub2=g.map(()=>'<th>#</th><th>Subjects</th><th>T.M.</th><th>O.M.</th><th>%age</th><th>Grade</th>').join('')+(two?'<th>Total</th><th>%age</th><th>Grade</th>':'');
+  const rows=subs.map((j,k)=>{let r='<tr>',co=0,ct=0;
+   g.forEach(t=>{const d=has(c,s,t.id),tm=tmv(c,t.id,j),om=d?(mv0(c,s,t.id,j)||0):null;co+=om||0;ct+=tm;
+    r+='<td class=nn>'+(k+1)+'</td><td class="sj u">'+esc(j)+'</td><td>'+fmt(tm)+'</td><td>'+(om==null?'':fmt(om))+'</td><td class=bd>'+(om==null?'':pc(om,tm))+'</td><td class=bd>'+(om==null?'':grd(om,tm))+'</td>'});
+   if(two){const d=hasD(c,s,gi);r+='<td class=bd>'+(d?fmt(co):'')+'</td><td class=bd>'+(d?pc(co,ct):'')+'</td><td class=bd>'+(d?grd(co,ct):'')+'</td>'}
+   return r+'</tr>'}).join('');
+  let tr='<tr class=tr>';
+  g.forEach(t=>{const d=has(c,s,t.id),[o,tt]=sums(c,s,t.id);tr+='<td colspan=2>Total</td><td>'+fmt(tt)+'</td><td>'+(d?fmt(o):'')+'</td><td>'+(d?pc(o,tt):'')+'</td><td>'+(d?grd(o,tt):'')+'</td>'});
+  if(two){const d=hasD(c,s,gi),[o,tt]=agg(c,s,gi);tr+='<td>'+(d?fmt(o):'')+'</td><td>'+(d?pc(o,tt):'')+'</td><td>'+(d?grd(o,tt):'')+'</td>'}
+  return'<table class=ct><tr>'+top+'</tr><tr class=c2>'+sub2+'</tr>'+rows+tr+'</tr></table>'}).join('');
+ const [o,t]=agg(c,s,ids),d=hasD(c,s,ids)&&t>0,p=t?o/t:0;
+ const gt='<table class=gt><tr><td>Grand Total</td><td class=v>'+(d?fmt(o)+' / '+fmt(t):'')+'</td><td>Percentage</td><td class=v>'+(d?pct(p):'')+'</td><td>Grade</td><td class=v>'+(d?gr(p):'')+'</td><td>Position</td><td class=v>'+rank(c,s,ids)+'</td><td>Result</td><td class=v>'+(d?(p>=.33?'Pass':'Fail'):'')+'</td></tr></table>';
+ const bars=subs.map(j=>{let a=0,b=0;ids.forEach(x=>{a+=mv0(c,s,x,j)||0;b+=tmv(c,x,j)});return[j,b?a/b:0]});
+ const ct=(ts.length==1?ts[0].n+' Examination':'Overall Result')+' - Session '+G('ses');
+ const chart='<div class=chart><div class=cht>'+esc(ct)+'</div><div class=bars>'+bars.map(x=>'<div class=bw><span class=pv>'+(d?Math.round(x[1]*100)+'%':'')+'</span><div class=bar style="height:'+(d?Math.max(1,x[1]*80):0)+'%"></div></div>').join('')+'</div><div class=lbls>'+bars.map(x=>'<span class=u>'+esc(x[0])+'</span>').join('')+'</div></div>';
+ return'<div class=rcard><div class=hd>'+(S.logo?'<img src="'+S.logo+'">':'')+'<div class=tt><b>'+esc(G('school'))+'</b><span>Result Card - Session '+esc(G('ses'))+'</span></div><div class=cn>'+esc(c.name)+'</div></div><table class=it><tr><td class=lb2>Student Name</td><td class=u>'+esc(s.n)+'</td><td class=lb3>Roll No.</td><td class=c>'+s.r+'</td></tr><tr><td class=lb2>Father\'s Name</td><td class=u>'+esc(s.f)+'</td><td class=lb3>Class</td><td class="c u">'+esc(c.name)+'</td></tr></table>'+blocks+gt+chart+'<div class=sg><span>Class Teacher</span><span>Parent</span><span>'+esc(G('hm'))+'</span></div></div>'}
+function cardList(){const c=cur();if(!c)return[];const L=stl(c);if(SS=='*')return L;return[L.find(s=>s.id==SS)||L[0]].filter(Boolean)}
+const cardsHTML=()=>{const c=cur();return cardList().map(s=>cardHTML(c,s)).join('')};
+function rRc(){const c=cur();if(!c)return NOD;if(!ET().length)return NOT;const L=stl(c);
+ if(!L.length)return csel('')+'<p class=note>No students in this class.</p>';
+ if(SS!='*'&&!L.some(s=>s.id==SS))SS=L[0].id;
+ return csel('<label class=lb>Roll No. <select onchange="SS=this.value;render()">'+L.map(s=>'<option value="'+s.id+'"'+(SS==s.id?' selected':'')+'>'+s.r+' - '+esc(s.n)+'</option>').join('')+'<option value="*"'+(SS=='*'?' selected':'')+'>All students of the class</option></select></label><button class=btn onclick="doPrint()">Print card</button>')+'<p class=note>Only the exams that admin has switched on are shown on the card.</p><div class=lfs>'+cardsHTML()+'</div>'}
+
+/* ---------- PRINT ---------- */
+function doPrint(){
+ if(pg=='pt')return showPrint('<h2>'+esc(S.school)+' - Period Timetable</h2>'+ptTable(false,''),1);
+ if(pg=='slips')return showPrint($('#pgc').innerHTML,1);
+ if(pg=='leave')return showPrint(formsHTML(false),1);
+ if(pg=='rs'){const c=cur();return showPrint(sheetHTML(c,SE,false),csub(c).length>7?1:0)}
+ if(pg=='rc')return showPrint(cardsHTML(),0);
+ if(pg=='fee')return showPrint(feeSheetHTML(cur(),true),1);
+ if(pg=='fv')return fvPrint();
+ const big=pg=='tt'||pg=='cl'||pg=='alt';
+ showPrint('<h2>'+esc(S.school)+'</h2>'+(big?'<div class=bigp>':'<div>')+$('#pgc').innerHTML+'</div>',pg=='stu'?0:1)}
+let PL=1;
+function showPrint(h,l){PL=l;const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.np,.btn,.chips,.note,label.lb').forEach(e=>e.remove());d.querySelectorAll('select').forEach(s=>s.replaceWith(((s.options[s.selectedIndex]||{}).text||'').replace(/^Auto: /,'')));
+ d.querySelectorAll('.wrap>table').forEach(t=>{const r=t.rows[0];if(r&&r.querySelector('th')&&!t.tHead)t.createTHead().appendChild(r)});
+ $('#pgs').textContent='@page{size:A4 '+(l?'landscape':'portrait')+';margin:8mm}';
+ $('#pa').innerHTML='<div class=ptb>'+(window.desktop?'<button class=btn onclick="nativePrint()">Print / Save as PDF</button>':'<button class=btn id=pdfb onclick="savePdf()">Save / Share PDF</button><button class="btn g" onclick="nativePrint()">Browser print</button>')+'<button class="btn g" onclick="endPrint()">Back</button></div><div id=pc>'+d.innerHTML+'</div>';
+ document.body.classList.add('pr');scrollTo(0,0)}
+const endPrint=()=>{document.body.classList.remove('pr');$('#pa').innerHTML=''};
+function nativePrint(){try{if(window.desktop){window.desktop.printPdf(!!PL);return}const C=window.Capacitor;if(C&&C.getPlatform&&C.getPlatform()=='android'){C.registerPlugin('Print').print({landscape:!!PL});return}}catch(e){}window.print()}
+
+/* PDF made inside the app (works in browser, phone app and web app, no printer dialog needed) */
+async function pdfPages(){
+ const land=!!PL,PW=land?1123:794,PH=land?794:1123,M=30,CW=PW-2*M,CH=PH-2*M,XH='http://www.w3.org/1999/xhtml';
+ const rs=document.documentElement.style,g=k=>rs.getPropertyValue(k);
+ const vars='--pri:'+(g('--pri')||'#001a3d')+';--priink:'+(g('--priink')||'#fff')+';--m:var(--pri);--pk:color-mix(in srgb,var(--pri) 30%,#fff);--pale:color-mix(in srgb,var(--pri) 9%,#fff);--ok:#d7f2dc;--bad:#ffd6dc;--rad:'+(g('--rad')||'12px')+';--lg:'+(g('--lg')||'.8in')+';--ff:'+(g('--ff')||"'Segoe UI',Arial,sans-serif")+';';
+ const css=$('#st').textContent.replace(/@media print/g,'@media all')+($('#uf')?$('#uf').textContent:'');
+ const base='font:16px/1.6 UR,var(--ff);color:#1b1b1f;';
+ const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-99999px;top:0;border:0;width:'+PW+'px;height:'+PH+'px';document.body.appendChild(fr);
+ const doc=fr.contentDocument;doc.open();doc.write('<!DOCTYPE html><html><head><meta charset=utf-8><style>'+css+'</style></head><body style="margin:0;background:#fff"><div style="'+vars+base+'width:'+CW+'px"><div id=pc>'+$('#pc').innerHTML+'</div></div></body></html>');doc.close();
+ try{await doc.fonts.ready}catch(e){}
+ const win=fr.contentWindow,pc=doc.getElementById('pc'),H=n=>{const s=win.getComputedStyle(n);return n.offsetHeight+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0)};
+ const pages=[];let cur=[],used=0;const flush=()=>{if(cur.length){pages.push({nodes:cur});cur=[];used=0}};
+ for(const n of [...pc.children]){
+  if(n.matches('.pg,.lf,.sh,.rcard,.fvpage')){flush();pages.push({nodes:[n],fit:1});continue}
+  const h=H(n);if(used+h<=CH){cur.push(n);used+=h;continue}
+  const tb=n.querySelector('table');
+  if(tb&&tb.rows.length>2){
+   const rows=[...tb.rows],head=tb.tHead?[...tb.tHead.rows]:[],body=rows.filter(r=>!head.includes(r)),groups=[];
+   body.forEach(r=>{if(r.classList.contains('sub-row')&&groups.length)groups[groups.length-1].push(r);else groups.push([r])});
+   const rh=gp=>gp.reduce((a,r)=>a+r.offsetHeight,0),hh=head.reduce((a,r)=>a+r.offsetHeight,0),over=h-tb.offsetHeight;let gi=0;
+   while(gi<groups.length){let avail=CH-used-over-hh;const take=[];
+    while(gi<groups.length&&rh(groups[gi])<=avail){avail-=rh(groups[gi]);take.push(groups[gi++])}
+    if(!take.length){if(used>0){flush();continue}take.push(groups[gi++]);avail=0}
+    const keep=new Set(take.flat().map(r=>rows.indexOf(r))),cn=n.cloneNode(true),ct=cn.querySelector('table');
+    [...ct.rows].forEach((r,i)=>{if(!head.includes(rows[i])&&!keep.has(i))r.remove()});
+    cur.push(cn);if(gi<groups.length)flush();else used=Math.min(CH,CH-avail)}
+  }else{flush();if(h>CH)pages.push({nodes:[n],fit:1});else{cur.push(n);used=h}}}
+ flush();
+ const out=[];
+ for(const p of pages){
+  let sc=1;if(p.fit){const n=p.nodes[0];sc=Math.min(1,CH/H(n),CW/Math.max(n.scrollWidth,1))}
+  const o=doc.createElement('div');o.setAttribute('style',vars+base+'background:#fff;width:'+PW+'px;height:'+PH+'px;padding:'+M+'px;box-sizing:border-box;overflow:hidden');
+  const st=doc.createElement('style');st.textContent=css;o.appendChild(st);
+  const c=doc.createElement('div');c.id='pc';c.setAttribute('style','width:'+CW+'px;'+(sc<1?'transform:scale('+sc+');transform-origin:0 0;':''));
+  p.nodes.forEach(n=>c.appendChild(n.cloneNode(true)));o.appendChild(c);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+PW+'" height="'+PH+'"><foreignObject x="0" y="0" width="'+PW+'" height="'+PH+'">'+new XMLSerializer().serializeToString(o)+'</foreignObject></svg>';
+  const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),img=new Image();
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('render'));img.src=url});
+  const cv=document.createElement('canvas');cv.width=PW*2;cv.height=PH*2;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));out.push({d:new Uint8Array(await b.arrayBuffer()),w:cv.width,h:cv.height})}
+ fr.remove();return{out,land}}
+function mkPdf(out,land){const W=land?841.89:595.28,Hh=land?595.28:841.89,enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const add=b=>{const u=typeof b=='string'?enc.encode(b):b;parts.push(u);len+=u.length},obj=(n,fn)=>{offs[n]=len;add(n+' 0 obj\n');fn();add('\nendobj\n')};
+ add('%PDF-1.4\n');const n=out.length;
+ obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>add('<< /Type /Pages /Count '+n+' /Kids ['+out.map((x,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));
+ out.forEach((x,i)=>{const p=3+i*3,ct='q '+W+' 0 0 '+Hh+' 0 0 cm /Im0 Do Q';
+  obj(p,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+Hh+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>'));
+  obj(p+1,()=>add('<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream'));
+  obj(p+2,()=>{add('<< /Type /XObject /Subtype /Image /Width '+x.w+' /Height '+x.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+x.d.length+' >>\nstream\n');add(x.d);add('\nendstream')})});
+ const total=3+n*3,xr=len;let s='xref\n0 '+total+'\n0000000000 65535 f \n';for(let i=1;i<total;i++)s+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ add(s+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(b)});
+async function savePdf(){const btn=$('#pdfb');if(btn){btn.disabled=true;btn.textContent='Making PDF…'}
+ try{const{out,land}=await pdfPages(),blob=mkPdf(out,land),name='School-'+pg+'.pdf',C=window.Capacitor;
+  if(C&&C.isNativePlatform&&C.isNativePlatform()){
+   try{const FS=C.registerPlugin('Filesystem'),SH=C.registerPlugin('Share'),r=await FS.writeFile({path:name,data:await b64(blob),directory:'CACHE'});await SH.share({title:name,url:r.uri,dialogTitle:'Save or print PDF'});return}
+   catch(e){alert('Please update the app (Share/Filesystem plugins missing). Using the print dialog instead.');nativePrint();return}}
+  const f=new File([blob],name,{type:'application/pdf'});
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name=='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)
+ }catch(e){alert('PDF could not be made on this device. Using the browser print instead.');window.print()}
+ finally{const b=$('#pdfb');if(b){b.disabled=false;b.textContent='Save / Share PDF'}}}
+
+/* ---------- APPEARANCE (saved in the cloud, same on every device) ---------- */
+const FF={'Segoe UI':"'Segoe UI',Tahoma,Arial,sans-serif",'Arial':"Arial,Helvetica,sans-serif",'Tahoma':"Tahoma,Arial,sans-serif",'Calibri':"Calibri,Carlito,Arial,sans-serif",'Times New Roman':"'Times New Roman',serif",'Georgia':"Georgia,serif",'Verdana':"Verdana,sans-serif",'My uploaded font':"UF,Arial,sans-serif"};
+const UF2={'Default (Nastaleeq)':['Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Urdu Typesetting'],'Jameel Noori Nastaleeq':['Jameel Noori Nastaleeq'],'Noto Nastaliq Urdu':['Noto Nastaliq Urdu'],'Urdu Typesetting':['Urdu Typesetting'],'Traditional Arabic':['Traditional Arabic'],'Tahoma':['Tahoma'],'Arial':['Arial'],'Segoe UI':['Segoe UI']};
+const LD={lg:.8,lgm:.8,fsm:16,pri:'#001a3d',top:'#111827',side:'#ffffff',bg:'#f1f3f8',g1:'#06142b',g2:'#0a4b8c',g3:'#0b7fc7',sbk:'#001a3d',cdk:'#001a3d',acc:'#ffd400',ff:'Segoe UI',ur:'Default (Nastaleeq)',fs:16,rad:12};
+const LKK=()=>Object.assign({},LD,S.look||{});
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)},ink=h=>lum(h)>.45?'#1b1b1f':'#fff';
+function look(){const L=LKK(),r=document.documentElement.style,s=(k,v)=>r.setProperty(k,v);s('--pri',L.pri);s('--priink',ink(L.pri));s('--top',L.top);s('--topink',ink(L.top));s('--side',L.side);s('--sideink',ink(L.side));s('--bg',L.bg);s('--g1',L.g1);s('--g2',L.g2);s('--g3',L.g3);const mx=(c,p)=>'color-mix(in srgb,'+c+' '+p+'%,transparent)',pk=ink(L.g2),sk=ink(L.sbk),ck=ink(L.cdk);s('--pgink',pk);s('--pgmut',mx(pk,72));s('--sbk',L.sbk);s('--sbink',sk);s('--sbmut',mx(sk,68));s('--sbline',mx(sk,16));s('--cdk',L.cdk);s('--cdink',ck);s('--cdmut',mx(ck,70));s('--acc',L.acc);s('--accink',ink(L.acc));s('--rad',L.rad+'px');const mb=innerWidth<=800;s('--lg',(mb?L.lgm:L.lg)+'in');s('--ff',FF[L.ff]||FF['Segoe UI']);r.fontSize=(mb?L.fsm:L.fs)+'px'}
+function fontCSS(){const L=LKK(),u=ld('ttfont',null);let e=$('#uf');if(!e){e=document.createElement('style');e.id='uf';document.head.appendChild(e)}
+ e.textContent=(u?'@font-face{font-family:UF;src:url('+u+')}':'')+'@font-face{font-family:UR;src:'+(L.ur=='My uploaded font'&&u?'url('+u+')':(UF2[L.ur]||UF2['Default (Nastaleeq)']).map(n=>"local('"+n+"')").join(','))+';unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}'}
+function lk(k,v){S.look=S.look||{};S.look[k]=v;look();if(k=='ur')fontCSS();save()}
+function upF(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem('ttfont',JSON.stringify(r.result))}catch(e){alert('This font file is too large to save. Try a smaller file.');return}push('font',{d:r.result});S.look=S.look||{};S.look.ff='My uploaded font';S.look.ur='My uploaded font';save();look();fontCSS();render()};r.readAsDataURL(f)}
+function lookReset(){S.look={};try{localStorage.removeItem('ttfont')}catch(e){}push('font',{d:null});save();look();fontCSS();render()}
+const THEMES={Blue:{g1:'#06142b',g2:'#0a4b8c',g3:'#0b7fc7',sbk:'#001a3d',cdk:'#001a3d',acc:'#ffd400',pri:'#0b5cab'},Green:{g1:'#04221a',g2:'#0b6b4d',g3:'#17a673',sbk:'#032e22',cdk:'#032e22',acc:'#ffd400',pri:'#0b7a55'},Teal:{g1:'#062a30',g2:'#0a6a78',g3:'#12a5b8',sbk:'#05303a',cdk:'#05303a',acc:'#ffcf33',pri:'#0b7f8f'},Purple:{g1:'#1a0b33',g2:'#4a1d8c',g3:'#8a3fd1',sbk:'#1d0a3d',cdk:'#1d0a3d',acc:'#ffc233',pri:'#6a2fc0'},Maroon:{g1:'#2b0610',g2:'#7a1330',g3:'#c2334f',sbk:'#3a0a17',cdk:'#3a0a17',acc:'#ffd166',pri:'#a01e3c'},Dark:{g1:'#0b0d12',g2:'#1a1f2b',g3:'#2b3345',sbk:'#10131a',cdk:'#151a24',acc:'#ffd400',pri:'#3b82f6'},Light:{g1:'#e8f0fb',g2:'#cfe0f7',g3:'#b6d0f2',sbk:'#ffffff',cdk:'#ffffff',acc:'#0b5cab',pri:'#0b5cab'}};
+function th(n){S.look=Object.assign(S.look||{},THEMES[n]);look();save();render()}
+function lookUI(){const L=LKK(),sl=(k,t,a,b,st)=>'<label class=lb>'+t+' <input type=range min='+a+' max='+b+' step='+st+' value="'+L[k]+'" oninput="this.nextElementSibling.textContent=this.value;lk(\''+k+'\',+this.value)"> <span>'+L[k]+'</span></label>',c=(k,t)=>'<label class=lb>'+t+' <input type=color value="'+L[k]+'" oninput="lk(\''+k+'\',this.value)"></label>',up=ld('ttfont',null),o=(m,v)=>Object.keys(m).filter(n=>up||n!='My uploaded font').map(n=>'<option'+(n==v?' selected':'')+'>'+n+'</option>').join(''),U=Object.assign({},UF2);if(up)U['My uploaded font']=[];
+ return'<h2>Appearance (colours and fonts)</h2><div class=card><p class=note style="margin:4px 0">Quick colour themes (tap one, then fine-tune below)</p><div class=row>'+Object.keys(THEMES).map(n=>'<button class=btn style="background:linear-gradient(135deg,'+THEMES[n].g1+','+THEMES[n].g3+');color:'+ink(THEMES[n].g2)+';border:2px solid '+THEMES[n].acc+'" onclick="th(\''+n+'\')">'+n+'</button>').join('')+'</div><p class=note style="margin:8px 0 4px">Page background (gradient)</p><div class=row>'+c('g1','Top')+c('g2','Middle')+c('g3','Bottom')+'</div><p class=note style="margin:8px 0 4px">Other colours</p><div class=row>'+c('sbk','Sidebar')+c('cdk','Cards, banner and header buttons')+c('acc','Accent (icons, today)')+c('pri','Buttons and tables')+'</div><div class=row><label class=lb>English font <select onchange="lk(\'ff\',this.value)">'+o(FF,L.ff)+'</select></label><label class=lb>Urdu font <select onchange="lk(\'ur\',this.value)">'+o(U,L.ur)+'</select></label></div><div class=row>'+sl('fs','Text size - Laptop',12,22,1)+sl('fsm','Text size - Mobile',12,22,1)+'</div><div class=row>'+sl('lg','Logo size - Laptop (inch)',.5,1.6,.1)+sl('lgm','Logo size - Mobile (inch)',.5,1.6,.1)+'</div><div class=row><label class=lb>Corners <input type=range min=0 max=24 value='+L.rad+' oninput="lk(\'rad\',+this.value)"></label></div><div class=row><label class="btn g" style="display:inline-block">Upload font file<input type=file accept=".ttf,.otf,.woff,.woff2" hidden onchange="upF(this.files[0])"></label><button class="btn r" onclick="lookReset()">Reset appearance</button></div><p class=note>These settings are saved in the cloud and applied on every device (teachers too). They stay the same until you change them here again. Urdu fonts must be installed on the device, or upload a .ttf file.</p></div>'}
+
+/* ---------- SETUP (admin) ---------- */
+function upL(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.logo=c.toDataURL('image/png');save();render()};im.src=r.result};r.readAsDataURL(f)}
+const SQL="create policy \"teachers insert results\" on public.app_data for insert to anon with check (left(id,4)='res_');\ncreate policy \"teachers update results\" on public.app_data for update to anon using (left(id,4)='res_') with check (left(id,4)='res_');";
+function rSetup(){
+ const ci=(v,a)=>'<input value="'+esc(v)+'" '+a+'>',f=(k,t)=>'<label class=lb style="display:block">'+t+'<input style="width:100%" value="'+esc(G(k))+'" onchange="S[\''+k+'\']=this.value.trim();save();render()"></label>';
+ let h='<h2>Software and school</h2><div class=card>'+f('app','Software name')+f('school','School name (shown everywhere: home, sheets, cards)')+f('hdr','School line (leave form heading)')+f('hm','Principal title')+f('ses','Session (e.g. 2026-27)')+'<div class=row>'+(S.logo?'<img src="'+S.logo+'" class=lgi>':'<span class=note>No logo yet</span>')+'<label class=btn style="display:inline-block">Choose logo image<input type=file accept="image/*" hidden onchange="upL(this.files[0])"></label>'+(S.logo?'<button class="btn r" onclick="delete S.logo;save();render()">Remove logo</button>':'')+'</div></div>';
+ h+='<h2>Dashboard banner</h2><div class=card><div class=row>'+(S.banner?'<img src="'+S.banner+'" style="height:90px;border-radius:12px">':'<span class=note>No banner picture yet</span>')+'<label class=btn style="display:inline-block">Choose banner picture<input type=file accept="image/*" hidden onchange="upB(this.files[0])"></label>'+(S.banner?'<button class="btn r" onclick="delete S.banner;save();render()">Remove banner</button>':'')+'</div>'+f('bt','Banner title (leave empty to show the school name)')+f('tag','Sub-title under the software name')+'</div>';h+=lookUI();
+
+ h+='<h2>Exams (result sheet and result card)</h2><div class=card><p class=note>Only the exams that are ticked appear in the result sheet and result card. Exams in the same group are also shown together as a combined total.</p>'+S.terms.map((t,i)=>'<div class=row><label class=lb><input type=checkbox '+(t.on?'checked':'')+' onchange="S.terms['+i+'].on=this.checked;save();render()"> Show</label>'+ci(t.n,'onchange="S.terms['+i+'].n=this.value.trim()||\'Exam\';save();render()"')+'<label class=lb>Group <select onchange="S.terms['+i+'].g=+this.value;save();render()">'+[1,2,3,4].map(g=>'<option'+(t.g==g?' selected':'')+'>'+g+'</option>').join('')+'</select></label><button class="btn r" onclick="trDel('+i+')">✕</button></div>').join('')+'<button class=btn onclick="trAdd()">+ Exam</button><p class=note>Total marks of each subject are entered by admin in the top row of the Result Sheet (every subject can have different marks).</p></div>';
+ h+='<h2>Classes (name, periods per day, high section)</h2><p class=note>Classes ticked as High are left out of Classes &amp; Students, Result Sheet and Result Card.</p>'+S.classes.map((c,i)=>'<div class=row>'+ci(c.name,'onchange="rnC('+i+',this.value)"')+'<input type=number min=1 max=9 style="width:70px" value="'+c.p+'" onchange="S.classes['+i+'].p=+this.value;save();render()"><label class=lb><input type=checkbox '+(c.hi?'checked':'')+' onchange="S.classes['+i+'].hi=this.checked;save();render()"> High (no students/results)</label><button class="btn r" onclick="if(confirm(\'Remove this class?\')){delete RS[S.classes['+i+'].id];S.classes.splice('+i+',1);save();render()}">✕</button></div>').join('')+'<button class=btn onclick="S.classes.push({id:\'c\'+Date.now().toString(36),name:\'نئی کلاس\',p:9});save();render()">+ Class</button>';
+ h+='<h2>Combined classes (taught together)</h2>'+S.groups.map((g,i)=>'<div class=row>'+ci(g.label,'onchange="S.groups['+i+'].label=this.value;save();render()"')+[0,1].map(k=>'<select onchange="S.groups['+i+'].members['+k+']=this.value;save();render()">'+S.classes.map(c=>'<option'+(g.members[k]==c.name?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>').join('')+'<button class="btn r" onclick="S.groups.splice('+i+',1);save();render()">✕</button></div>').join('')+'<button class=btn onclick="S.groups.push({label:\'گروپ\',members:[S.classes[0].name,S.classes[0].name]});save();render()">+ Group</button>';
+ h+='<h2>Subjects</h2>'+S.subjects.map((s,i)=>'<div class=row>'+ci(s,'onchange="rnS('+i+',this.value)"')+'<button class="btn r" onclick="S.subjects.splice('+i+',1);save();render()">✕</button></div>').join('')+'<button class=btn onclick="S.subjects.push(\'نیا مضمون\');save();render()">+ Subject</button>';
+ h+='<h2>Backup</h2><button class=btn onclick="bkAll()">Save full backup</button> <label class="btn g" style="display:inline-block">Restore backup<input type=file accept=".json" hidden onchange="rsAll(this.files[0])"></label> <button class="btn r" onclick="if(confirm(\'Reset the timetable, classes and settings to the original?\')){S=clone(D0);normS();save();look();render()}">Reset timetable to original</button><p class=note>Admin changes are saved to the cloud automatically. A backup file (timetable, settings, students, marks, staff) is an extra safety copy.</p>';
+ h+='<h2>Teachers saving students and marks</h2><details class=card><summary>One-time database step (run once in Supabase)</summary><p class=note>Teachers do not log in, so Supabase must allow them to save only the students/marks rows. Open Supabase, SQL Editor, paste this and run it once:</p><pre style="white-space:pre-wrap;user-select:all;background:#f4f4f4;padding:8px;border-radius:8px;font-size:.8rem">'+esc(SQL)+'</pre></details>';
+ return h}
+function trAdd(){S.terms.push({id:'t'+Date.now().toString(36),n:'New Exam',on:false,g:3});save();render()}
+function trDel(i){if(confirm('Remove this exam from the list? (Marks already typed stay hidden in the data.)')){S.terms.splice(i,1);save();render()}}
+function rnC(i,v){const o=S.classes[i].name;S.teachers.forEach(t=>t.cells.forEach(c=>{if(c&&c[1]==o)c[1]=v}));S.groups.forEach(g=>g.members=g.members.map(m=>m==o?v:m));S.classes[i].name=v;save();render()}
+function rnS(i,v){const o=S.subjects[i];S.teachers.forEach(t=>t.cells.forEach(c=>{if(c&&c[0]==o)c[0]=v}));S.subjects[i]=v;
+ Object.keys(S.tm).forEach(k=>Object.keys(S.tm[k]).forEach(t=>{const m=S.tm[k][t];if(o in m){m[v]=m[o];delete m[o]}}));
+ Object.keys(RS).forEach(k=>{const mk=RS[k].mk||{};let ch=0;Object.keys(mk).forEach(s=>Object.keys(mk[s]).forEach(t=>{const m=mk[s][t];if(o in m){m[v]=m[o];delete m[o];ch=1}}));if(ch){sv('ttres',RS);DT[k]=1;sv('ttdirty',DT);pushR(k)}});save();render()}
+function bkAll(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:3,S,RS,PV})],{type:'application/json'}));a.download='school-backup.json';a.click()}
+function rsAll(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.v==3){if(!confirm('Replace timetable, settings, students, marks and staff with this backup?'))return;S=d.S;normS();RS=d.RS||{};PV=d.PV||{staff:[]};if(!PV.staff)PV.staff=[];sv('ttres',RS);OPS={};sv('ttops',OPS);Object.keys(RS).forEach(k=>{DT[k]=1;pushR(k)});svp()}else if(d.teachers){S=d;normS()}else throw 0;save();look();render()}catch(e){alert('This backup file is not valid')}};r.readAsText(f)}
+
+/* ---------- LOGIN ---------- */
+function loginPage(){mode='login';render();$('#vL').innerHTML='<h2>Admin login</h2><div class=card><label>Email</label><input id=le type=email autocomplete=username style="width:100%"><label>Password</label><input id=lp type=password autocomplete=current-password style="width:100%"><p id=lx class=note></p><button class=btn onclick="doLogin()">Login</button> <button class="btn g" onclick="mode=\'teacher\';render()">Back</button></div>'}
+async function doLogin(){const em=$('#le').value.trim(),pw=$('#lp').value;$('#lx').textContent='…';try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||r.status);SES={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3,em};sv('ttses',SES);mode='admin';await pull();render()}catch(e){$('#lx').textContent='Login failed: '+e.message}}
+function logout(){PV={staff:[]};try{localStorage.removeItem('ttpv')}catch(e){}SES=null;sv('ttses',null);mode='teacher';pg='home';location.hash='home';render()}
+async function refresh(){await pull();render()}
+
+/* ---------- RENDER ---------- */
+
+/* ---------- PERIOD TIMETABLE ---------- */
+const tmin=s=>{const a=(s||'0:0').split(':');return (+a[0])*60+(+a[1]||0)};
+const f12=s=>{if(!s)return'—';let[h,m]=s.split(':').map(Number);const a=h>=12?'pm':'am';h=h%12||12;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+a};
+const PTG=[['n','Monday – Thursday & Saturday'],['f','Friday']];
+function ptSet(g,i,k,v){if(mode!='admin'||!v)return;S.pt[g][i][k]=v;save()}
+function ptFill(g){if(mode!='admin')return;const s=t12get('ps_'+g),l=+$('#pl_'+g).value;if(!s||!(l>=1&&l<=180)){alert('Enter a start time and a period length (1-180 minutes).');return}S.pt[g]=mkPT(tmin(s),l);save();render()}
+const t12=(val,cb,id)=>{let[h,m]=String(val||'09:00').split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;let o='<span class=t12'+(id?' id="'+id+'"':'')+'><select'+(cb?' onchange="var v=t12v(this);'+cb+'"':'')+'>';
+ for(let i=1;i<=12;i++)o+='<option value='+i+(i==h?' selected':'')+'>'+i+'</option>';o+='</select>:<select'+(cb?' onchange="var v=t12v(this);'+cb+'"':'')+'>';
+ for(let i=0;i<60;i++)o+='<option value='+String(i).padStart(2,'0')+(i==m?' selected':'')+'>'+String(i).padStart(2,'0')+'</option>';o+='</select><select'+(cb?' onchange="var v=t12v(this);'+cb+'"':'')+'><option value=am'+(ap=='am'?' selected':'')+'>AM</option><option value=pm'+(ap=='pm'?' selected':'')+'>PM</option></select></span>';return o};
+const t12x=w=>{const s=w.querySelectorAll('select');return String((+s[0].value%12)+(s[2].value=='pm'?12:0)).padStart(2,'0')+':'+s[1].value};
+const t12v=el=>t12x(el.parentNode),t12get=id=>t12x(document.getElementById(id));
+function ptRows(){
+ const ex=new Map(S.px.map((x,j)=>['x'+x.id,{k:'x',j,key:'x'+x.id,name:x.name,n:x.n,f:x.f}]));
+ const pr=k=>{const i=+k.slice(1);return{k:'p',i,key:k,name:'Period '+(i+1),n:S.pt.n[i],f:S.pt.f[i]}};
+ if(!Array.isArray(S.po))S.po=P.map(i=>pr('p'+i)).concat([...ex.values()]).sort((a,b)=>tmin((a.n||a.f)[0])-tmin((b.n||b.f)[0])||(a.k=='p'?-1:1)).map(r=>r.key);
+ S.po=S.po.filter((k,i,a)=>a.indexOf(k)==i&&(k[0]=='p'?P.includes(+k.slice(1)):ex.has(k)));
+ ex.forEach((r,k)=>{if(!S.po.includes(k))S.po.push(k)});
+ return S.po.map(k=>k[0]=='p'?pr(k):ex.get(k))}
+function ptSetX(j,g,k,v){if(mode!='admin'||!v||!S.px[j]||!S.px[j][g])return;S.px[j][g][k]=v;save()}
+function ptTog(j,g,on){if(mode!='admin'||!S.px[j])return;const x=S.px[j],o=g=='n'?'f':'n';if(!on&&!x[o]){alert('At least one day must stay on. Delete the row instead.');render();return}
+ if(on)x[g]=x[o]?x[o].slice():['09:00','09:30'];else delete x[g];save();render()}
+function ptNameX(j,v){v=(v||'').trim();if(mode!='admin'||!S.px[j])return;if(!v){render();return}S.px[j].name=v;save()}
+function ptMove(key,d){if(mode!='admin')return;ptRows();const i=S.po.indexOf(key),j=i+d;if(i<0||j<0||j>=S.po.length)return;[S.po[i],S.po[j]]=[S.po[j],S.po[i]];save();render()}
+function ptDelRow(key){if(mode!='admin')return;const r=ptRows().find(x=>x.key==key);if(!r)return;
+ if(!confirm('Delete "'+r.name+'" from the period timetable?'+(r.k=='p'?'\n\nOnly this timings table is changed. Teacher and Class timetables are not touched. You can bring the period back below.':'')))return;
+ if(r.k=='x')S.px.splice(r.j,1);S.po=S.po.filter(k=>k!=key);save();render()}
+function ptRestore(i){if(mode!='admin')return;ptRows();if(S.po.includes('p'+i))return;const at=S.po.findIndex(k=>k[0]=='p'&&+k.slice(1)>i);if(at<0)S.po.push('p'+i);else S.po.splice(at,0,'p'+i);save();render()}
+function ptAddX(){if(mode!='admin')return;const nm=$('#xn').value.trim();if(!nm){alert('Enter a name, for example Assembly or Break.');return}
+ const x={id:'x'+Date.now().toString(36),name:nm};
+ for(const g of PTG){if(!$('#xc_'+g[0]).checked)continue;const a=t12get('xs_'+g[0]),b=t12get('xe_'+g[0]);if(tmin(b)<=tmin(a)){alert('End time must be after the start time for "'+g[1]+'".');return}x[g[0]]=[a,b]}
+ if(!x.n&&!x.f){alert('Tick at least one day (Monday-Thursday & Saturday, or Friday).');return}
+ const pos=$('#xpos').value;ptRows();S.px.push(x);const k='x'+x.id,at=pos?S.po.indexOf(pos):-1;if(at<0)S.po.push(k);else S.po.splice(at,0,k);save();render()}
+function ptReset(){if(mode!='admin'||!confirm('Reset all period timings to the default? (Extra rows like Assembly / Break are removed, deleted periods come back, order is reset.)'))return;S.pt=defPT();S.px=[];S.po=null;save();render()}
+function ptTable(E,tg){
+ const rows=ptRows(),cell=(g,r)=>{if(!r[g])return E&&r.k=='x'?'<label class=lb><input type=checkbox onchange="ptTog('+r.j+',\''+g+'\',this.checked)"> Add</label>':'<div class=ptr><b>—</b></div>';
+  const f=k=>r.k=='p'?'ptSet(\''+g+'\','+r.i+','+k+',v)':'ptSetX('+r.j+',\''+g+'\','+k+',v)';
+  return E?'<div class=ptr>'+(r.k=='x'?'<label class=lb><input type=checkbox checked onchange="ptTog('+r.j+',\''+g+'\',this.checked)"> On</label>':'')+t12(r[g][0],f(0))+'<span>to</span>'+t12(r[g][1],f(1))+'</div>':'<div class=ptr><b>'+f12(r[g][0])+'</b><span>to</span><b>'+f12(r[g][1])+'</b></div>'};
+ return'<div class="wrap l"><table class=ptt><thead><tr><th>Period</th>'+PTG.map(x=>'<th class="'+(x[0]==tg?'tdy':'')+'">'+x[1]+'</th>').join('')+(E?'<th class=np></th>':'')+'</tr></thead><tbody>'+rows.map((r,n)=>'<tr class="'+(r.k=='x'?'xr':'')+'"><td class=nm>'+(r.k=='x'&&E?'<input class=xn value="'+esc(r.name)+'" onchange="ptNameX('+r.j+',this.value)">':esc(r.name))+'</td>'+PTG.map(x=>'<td class="'+(x[0]==tg?'tdy':'')+'">'+cell(x[0],r)+'</td>').join('')+(E?'<td class=np><button class="btn g"'+(n?'':' disabled')+' onclick="ptMove(\''+r.key+'\',-1)" title="Move up">▲</button><button class="btn g"'+(n<rows.length-1?'':' disabled')+' onclick="ptMove(\''+r.key+'\',1)" title="Move down">▼</button><button class="btn r" onclick="ptDelRow(\''+r.key+'\')">Delete</button></td>':'')+'</tr>').join('')+'</tbody></table></div>'}
+function rPT(){const E=mode=='admin',d=new Date().getDay(),tg=d==0?'':d==5?'f':'n';
+ let h='<p class=note>'+(E?'Admin: change any time below, it is saved automatically and every teacher sees it.':'Timings of every period. Only admin can change them.')+(tg?' Today\'s timings are highlighted.':'')+'</p>';
+h+=ptTable(E,tg)+'<button class=btn onclick="doPrint()">Print (A4 Landscape)</button>';
+if(E){const rr=ptRows(),hid=P.filter(i=>!S.po.includes('p'+i));h+=(hid.length?'<p class=note>Deleted periods (tap to bring back):</p><div class=row>'+hid.map(i=>'<button class=btn onclick="ptRestore('+i+')">+ Period '+(i+1)+'</button>').join('')+'</div>':'')+'<h2>Add Assembly / Break / other row</h2><div class=card><p class=note>Add any extra row (Assembly, Break, Lunch, Prayer ...) with its own timings, choose where it goes, and untick a day (for example Friday) if the row is not held on that day. Later you can move any row up or down with the arrows, rename the extra rows, or delete any row.</p><div class=row><label class=lb>Name <input id=xn list=xl placeholder="e.g. Assembly" style="width:200px"><datalist id=xl><option>Assembly</option><option>Break</option><option>Lunch Break</option><option>Prayer</option><option>Games</option></datalist></label><label class=lb>Place <select id=xpos><option value="">At the end</option>'+rr.map(r=>'<option value="'+r.key+'">Before: '+esc(r.name)+'</option>').join('')+'</select></label></div>'+PTG.map(x=>'<div class=row><b style="min-width:210px">'+x[1]+'</b><label class=lb><input type=checkbox id=xc_'+x[0]+' checked style="width:auto"> On this day</label><label class=lb>Start '+t12('09:00','','xs_'+x[0])+'</label><label class=lb>End '+t12('09:30','','xe_'+x[0])+'</label></div>').join('')+'<div class=row><button class=btn onclick="ptAddX()">Add to timetable</button></div></div>'}
+ if(E)h+='<h2>Quick fill</h2><div class=card><p class=note>Set the start time and the length of one period, then press Fill to make all 9 periods in a row.</p>'+PTG.map(x=>'<div class=row><b style="min-width:210px">'+x[1]+'</b><label class=lb>Start '+t12(S.pt[x[0]][0][0],'','ps_'+x[0])+'</label><label class=lb>Period (min) <input type=number id=pl_'+x[0]+' min=1 max=180 style="width:80px" value="'+Math.max(1,tmin(S.pt[x[0]][0][1])-tmin(S.pt[x[0]][0][0]))+'"></label><button class=btn onclick="ptFill(\''+x[0]+'\')">Fill all periods</button></div>').join('')+'<div class=row><button class="btn r" onclick="ptReset()">Reset to default</button></div></div>';
+ return h}
+/* ---------- FEES (v9): Fee Sheet + Fee Vouchers (school voucher format) ---------- */
+const FCM=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+const fnum=v=>{v=+v;return isFinite(v)&&v?v:0};
+const money=v=>{v=Math.round(fnum(v));return v?v.toLocaleString('en-US'):'0'};
+const fc=()=>{if(!S.feeCfg)S.feeCfg={year:G('ses')||'2026-27',due:10,cls:{}};if(!S.feeCfg.cls)S.feeCfg.cls={};return S.feeCfg};
+const fcOf=c=>{const f=fc();if(!f.cls[c.id])f.cls[c.id]={adm:0,tui:1500,exam:0,sta:0,other:0};return f.cls[c.id]};
+const sFee=(s,c)=>{const d=fcOf(c),f=(s&&s.fee)||{},g=(k,def)=>f[k]==null?fnum(def):fnum(f[k]);return{adm:g('adm',d.adm),tui:g('tui',d.tui),exam:g('exam',d.exam),sta:g('sta',d.sta),other:g('other',d.other),m:Array.isArray(f.m)?f.m.slice(0,12):[]}};
+const fPaid=f=>fnum(f.adm)+fnum(f.exam)+fnum(f.sta)+fnum(f.other)+(f.m||[]).reduce((a,x)=>a+fnum(x),0);
+const fDue=f=>fnum(f.adm)+fnum(f.exam)+fnum(f.sta)+fnum(f.other)+fnum(f.tui)*12;
+const fRem=f=>Math.max(0,fDue(f)-fPaid(f));
+
+function rFee(){
+ const c=cur();if(!c)return NOD;
+ const f=fc(),cf=fcOf(c),L=stl(c);
+ const bar=csel('<button class=btn onclick="feePrint()">Print fee sheet</button><button class="btn g" onclick="go(\'fv\')">Fee vouchers</button>');
+ const inp=(k,val)=>'<input type=number min=0 style="width:92px" value="'+esc(val)+'" onchange="feeSet(\''+k+'\',this.value)">';
+ let h=bar+'<div class=card><h3>Fee structure — '+esc(c.name)+'</h3><div class=row>'
+ +'<label class=lb>Admission '+inp('adm',cf.adm)+'</label>'
+ +'<label class=lb>Monthly tuition '+inp('tui',cf.tui)+'</label>'
+ +'<label class=lb>Exam '+inp('exam',cf.exam)+'</label>'
+ +'<label class=lb>Stationary '+inp('sta',cf.sta)+'</label>'
+ +'<label class=lb>Other '+inp('other',cf.other)+'</label>'
+ +'<button class=btn onclick="feeApply()">Apply to all students</button></div>'
+ +'<div class=row><label class=lb>Session / Year <input style="width:130px" value="'+esc(f.year||'')+'" onchange="S.feeCfg.year=this.value.trim();save()"></label><label class=lb>Voucher due day <input type=number min=1 max=31 style="width:70px" value="'+esc(f.due||'')+'" onchange="S.feeCfg.due=+this.value||1;save()"></label></div>'
+ +'<p class=note>These are class defaults. Every student can be edited separately in the table below. Month boxes are the amount received in that month; remaining fee is calculated automatically.</p></div>';
+ if(!L.length)return h+'<p class=note>No students in this class. Add students in "Classes & Students".</p>';
+ h+='<div class="wrap l">'+feeSheetHTML(c,false)+'</div>';
+ return h;
+}
+function feePrint(){if(pg=='fee')showPrint(feeSheetHTML(cur(),true),1);else doPrint()}
+function feeSheetHTML(c,pr){
+ const L=stl(c);
+ let h=pr?'<div class=fshh><b>'+esc(G('school'))+'</b><span>Fee Sheet — Class '+esc(c.name)+' — Session '+esc(fc().year||'')+'</span></div>':'';
+ h+='<table class=fsh>'+(pr?'<colgroup><col style="width:2.5%"><col style="width:11%"><col style="width:11%"><col style="width:5%"><col style="width:5.5%"><col style="width:6%"><col style="width:5.5%">'+FCM.map(()=>'<col style="width:3.25%">').join('')+'<col style="width:6%"><col style="width:7%"></colgroup>':'')+'<thead><tr><th>#</th><th>Student Name</th><th>Father Name</th><th>Class</th><th>Admission</th><th>Tuition<br>(Monthly)</th><th>Exam</th>'+FCM.map(m=>'<th class=mcol>'+m+'</th>').join('')+'<th>Paid</th><th>Remaining</th>'+(pr?'':'<th class=np>Edit</th>')+'</tr></thead><tbody>';
+ L.forEach(s=>{
+  const f=sFee(s,c),paid=fPaid(f),rem=fRem(f);
+  const inp=(k,i)=>'<input type=number min=0 value="'+((i==null?f[k]:f.m[i])==null?'':(i==null?f[k]:f.m[i]))+'" onchange="fvSet(\''+s.id+'\',\''+k+'\',this.value'+(i==null?'':','+i)+')">';
+  h+='<tr><td>'+s.r+'</td><td class="n u">'+esc(s.n)+'</td><td class="n u">'+esc(s.f)+'</td><td>'+esc(c.name)+'</td>'
+   +'<td>'+(pr?money(f.adm):inp('adm'))+'</td>'
+   +'<td>'+(pr?money(f.tui):inp('tui'))+'</td>'
+   +'<td>'+(pr?money(f.exam):inp('exam'))+'</td>'
+   +FCM.map((m,i)=>'<td class=mcol>'+(pr?money(f.m[i]):inp('m',i))+'</td>').join('')
+   +'<td id=fP_'+s.id+'>'+money(paid)+'</td><td id=fR_'+s.id+'>'+money(rem)+'</td>'
+   +(pr?'':'<td class=np><button class=btn onclick="feeEdit(\''+s.id+'\')">Edit</button></td>')+'</tr>';
+ });
+ const T=L.reduce((a,s)=>{const f=sFee(s,c);a.adm+=fnum(f.adm);a.tui+=fnum(f.tui);a.exam+=fnum(f.exam);a.paid+=fPaid(f);a.rem+=fRem(f);for(let i=0;i<12;i++)a.m[i]=(a.m[i]||0)+fnum(f.m[i]);return a},{adm:0,tui:0,exam:0,paid:0,rem:0,m:[]});
+ h+='</tbody><tfoot><tr><td colspan=4>Grand Total</td><td id=ftA>'+money(T.adm)+'</td><td id=ftT>'+money(T.tui)+'</td><td id=ftE>'+money(T.exam)+'</td>'+FCM.map((m,i)=>'<td class=mcol id=ftM'+i+'>'+money(T.m[i])+'</td>').join('')+'<td id=ftP>'+money(T.paid)+'</td><td id=ftR>'+money(T.rem)+'</td>'+(pr?'':'<td class=np></td>')+'</tr></tfoot></table>';
+ return h;
+}
+function feeSet(k,v){const c=cur();if(!c)return;fcOf(c)[k]=v===''?0:+v||0;save();render()}
+function feeApply(){
+ const c=cur();if(!c)return;const cf=fcOf(c),L=stl(c);
+ if(!confirm('Apply the class fee amounts to all '+L.length+' students of '+c.name+'? Months already received will be kept.'))return;
+ L.forEach(s=>{const f=sFee(s,c);op(c,{a:'fee',id:s.id,fee:{adm:fnum(cf.adm),tui:fnum(cf.tui),exam:fnum(cf.exam),sta:fnum(cf.sta),other:fnum(cf.other),m:f.m}})});
+ render();
+}
+function fvSet(sid,key,val,i){
+ const c=cur();if(!c)return;const s=R(c).stu.find(x=>x.id==sid);if(!s)return;
+ const f=sFee(s,c);
+ if(key=='m'){while(f.m.length<12)f.m.push(0);f.m[i]=val===''?0:+val||0}
+ else f[key]=val===''?0:+val||0;
+ op(c,{a:'fee',id:sid,fee:f});
+ const a=$('#fP_'+s.id),b=$('#fR_'+s.id);if(a)a.textContent=money(fPaid(f));if(b)b.textContent=money(fRem(f));
+ fvTotals(c);
+}
+function fvTotals(c){
+ const T=stl(c).reduce((a,s)=>{const f=sFee(s,c);a.adm+=fnum(f.adm);a.tui+=fnum(f.tui);a.exam+=fnum(f.exam);a.paid+=fPaid(f);a.rem+=fRem(f);for(let i=0;i<12;i++)a.m[i]=(a.m[i]||0)+fnum(f.m[i]);return a},{adm:0,tui:0,exam:0,paid:0,rem:0,m:[]});
+ const set=(id,v)=>{const e=$('#'+id);if(e)e.textContent=money(v)};
+ set('ftA',T.adm);set('ftT',T.tui);set('ftE',T.exam);set('ftP',T.paid);set('ftR',T.rem);
+ for(let i=0;i<12;i++)set('ftM'+i,T.m[i]);
+}
+function feeEdit(sid){
+ const c=cur();const s=R(c).stu.find(x=>x.id==sid);if(!s)return;
+ const f=sFee(s,c),ff=(k,t)=>'<label>'+t+'<input id=fe_'+k+' type=number min=0 value="'+f[k]+'"></label>';
+ let b='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+ff('adm','Admission Fee')+ff('tui','Monthly Tuition')+ff('exam','Examination Fee')+ff('sta','Stationary')+ff('other','Others')+'</div>';
+ b+='<h4 style="margin:10px 0 4px">Amount received each month</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">';
+ FCM.forEach((m,i)=>{b+='<label>'+m+'<input id=fe_m'+i+' type=number min=0 value="'+(f.m[i]==null?'':f.m[i])+'"></label>'});
+ b+='</div>';
+ modal('Fee details — '+esc(s.n),b,()=>{
+  const fee={adm:+$('#fe_adm').value||0,tui:+$('#fe_tui').value||0,exam:+$('#fe_exam').value||0,sta:+$('#fe_sta').value||0,other:+$('#fe_other').value||0,m:[]};
+  for(let i=0;i<12;i++){const el=$('#fe_m'+i);fee.m[i]=el&&el.value!==''?+el.value||0:0}
+  op(c,{a:'fee',id:sid,fee});
+ });
+}
+let FV={c:'',ids:[]};
+function rFv(){
+ const c=cur();if(!c)return NOD;const L=stl(c);
+ if(FV.c!=c.id)FV={c:c.id,ids:L.map(s=>s.id)};
+ const sel=new Set(FV.ids);
+ const bar=csel('<button class=btn onclick="fvPrint()">Print selected ('+L.filter(s=>sel.has(s.id)).length+')</button><button class="btn g" onclick="FV.ids=stl(cur()).map(s=>s.id);render()">Select all</button><button class="btn g" onclick="FV.ids=[];render()">Clear</button>');
+ let h=bar+'<p class=note>Two vouchers are printed on one A4 landscape page. Tick the students and press "Print selected". Fee amounts come from the Fee Sheet.</p>';
+ if(!L.length)return h+'<p class=note>No students in this class.</p>';
+ h+='<div class="wrap l"><table><thead><tr><th class=np><input type=checkbox '+(L.length&&L.every(s=>sel.has(s.id))?'checked':'')+' onchange="if(this.checked){FV.ids=stl(cur()).map(s=>s.id)}else{FV.ids=[]};render()"></th><th>Roll</th><th>Student Name</th><th>Father Name</th><th>Class</th><th class=np>Voucher</th></tr></thead><tbody>'
+ +L.map(s=>'<tr><td class=np><input type=checkbox '+(sel.has(s.id)?'checked':'')+' onchange="fvTog(\''+s.id+'\',this.checked)"></td><td>'+s.r+'</td><td class="n u">'+esc(s.n)+'</td><td class="n u">'+esc(s.f)+'</td><td>'+esc(c.name)+'</td><td class=np><button class=btn onclick="fvPrint([\''+s.id+'\'])">Voucher</button></td></tr>').join('')+'</tbody></table></div>';
+ return h;
+}
+function fvTog(id,on){const i=FV.ids.indexOf(id);if(on&&i<0)FV.ids.push(id);if(!on&&i>=0)FV.ids.splice(i,1);render()}
+function fvPrint(ids){
+ const c=cur();if(!c)return;
+ const list=(ids&&ids.length?ids:FV.ids).map(id=>R(c).stu.find(s=>s.id==id)).filter(Boolean);
+ if(!list.length){alert('Please tick at least one student.');return}
+ showPrint(fvHTML(c,list),1);
+}
+function fvHTML(c,L){let h='';for(let i=0;i<L.length;i+=2)h+='<div class=fvpage>'+L.slice(i,i+2).map(s=>fvCard(c,s)).join('')+'</div>';return h}
+function fvCard(c,s){
+ const f=sFee(s,c),paid=fPaid(f),due=fDue(f),rem=fRem(f),tui=fnum(f.tui);
+ const sumM=(f.m||[]).reduce((a,x)=>a+fnum(x),0);
+ let run=0;
+ const mrows=FCM.map((mn,i)=>{const r=fnum(f.m[i]),pend=Math.max(0,tui-r);run+=pend;return '<tr><td>'+(i+1)+'</td><td class=u>'+mn+'</td><td>'+money(r)+'</td><td>'+money(pend)+'</td><td>'+money(run)+'</td></tr>'}).join('');
+ const row=(n,t,tt,rc,bl)=>'<tr><td>'+n+'</td><td class=tl>'+t+'</td><td>'+money(tt)+'</td><td>'+money(rc)+'</td><td>'+money(bl)+'</td></tr>';
+ return '<div class=fv>'
+ +'<div class=fvh>'+(S.logo?'<img src="'+S.logo+'">':'')+'<div class=fvtl><b>'+esc(G('school'))+'</b><span>Fee Voucher</span><small>Session '+esc(fc().year||G('ses'))+'</small></div></div>'
+ +'<div class=fvm><span>Serial# <b>'+esc(s.r)+'</b></span><span>Dated: <b>'+today()+'</b></span></div>'
+ +'<table class=fvi><tr><td class=lb>Student Name</td><td class="u v">'+esc(s.n)+'</td><td class=lb>Class</td><td class=v>'+esc(c.name)+'</td></tr><tr><td class=lb>Father Name</td><td class="u v">'+esc(s.f)+'</td><td class=lb>Roll No</td><td class=v>'+esc(s.r)+'</td></tr></table>'
+ +'<table class=fvt><thead><tr><th>#</th><th>Title</th><th>Total</th><th>Received</th><th>Balance</th></tr></thead><tbody>'
+ +row(1,'Admission Fee',fnum(f.adm),fnum(f.adm),0)
+ +row(2,'Examination Fee',fnum(f.exam),fnum(f.exam),0)
+ +row(3,'Stationary',fnum(f.sta),fnum(f.sta),0)
+ +row(4,'Tuition Fee (12 months)',tui*12,sumM,Math.max(0,tui*12-sumM))
+ +row(5,'Others',fnum(f.other),fnum(f.other),0)
+ +'<tr class=tot><td></td><td class=tl>Total</td><td>'+money(due)+'</td><td>'+money(paid)+'</td><td>'+money(rem)+'</td></tr>'
+ +'</tbody></table>'
+ +'<div class=fvsub>Tuition Fee — monthly record</div>'
+ +'<table class="fvt fvmonth"><thead><tr><th>#</th><th>Month</th><th>Received</th><th>Pending</th><th>Balance</th></tr></thead><tbody>'+mrows
+ +'<tr class=tot><td></td><td>Total</td><td>'+money(sumM)+'</td><td>'+money(Math.max(0,tui*12-sumM))+'</td><td>'+money(Math.max(0,tui*12-sumM))+'</td></tr></tbody></table>'
+ +'<div class=fvn>Fee is due by the '+esc(fc().due||10)+'th of every month.<br>This voucher is computer generated and requires no stamp or signatures.<br>Kindly keep this voucher carefully and bring it for any account related discussion.<br>Errors and omissions are acceptable.</div>'
+ +'</div>';
+}
+
+/* ---------- TEST MAKER (v9): PECTAA 2027 paper patterns ---------- */
+IC2.tm=IC.tm='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM8 14h8v2H8zm0-4h8v2H8zm5-1V3.5L18.5 9z';
+/* question types. Old bank questions (mcq / fill / tf / short / long) still work. */
+const TQT={mcq:'MCQ (Objective)',mverb:'MCQ – Correct form of verb',mspell:'MCQ – Correct spelling',mmean:'MCQ – Correct meaning',mgram:'MCQ – Grammar / option',short:'Short Question',sh2:'Short Question (Part 2)',sh3:'Short Question (Part 3)',play:'Question from the Play',trans:'Translation of Paragraph',poem:'Poem – Summary / Stanza',sent:'Use of Words / Idioms',letter:'Letter / Application (خط / درخواست)',story:'Story / Dialogue (کہانی / مکالمہ)',pass:'Passage Comprehension',tsent:'Translation of Sentences / Paragraph',voice:'Change the Voice',ind:'Direct / Indirect Narration',essay:'Essay / Paragraph (مضمون)',pair:'Pairs of Words',poet:'Poetry Explanation (تشریح اشعار)',para:'Paragraph Explanation (تشریح پیراگراف)',snazm:'Summary of Poem (نظم کا خلاصہ)',ssabq:'Summary of Lesson (سبق کا خلاصہ)',gram:'Grammar (قواعد)',comp:'Comprehension (عبارت و سوالات)',vocab:'Quranic Words – Meaning (قرآنی الفاظ)',ayat:'Translation of Ayat (آیات کا ترجمہ)',long:'Detailed Question (تفصیلی سوال)',long2:'Detailed Question (Part 2)',hadith:'Translation of Hadith (حدیث کا ترجمہ)',notes:'Short Note (مختصر نوٹ)',num:'Numerical (عددی سوال)',tord:'Tor Jor (تور جوڑ)',wmean:'Word Meanings / Synonyms & Antonyms (الفاظ معانی / مترادف و متضاد)',wj:'Singular / Plural (واحد جمع)',mm:'Masculine / Feminine (مذکر مؤنث)',rcmq:'Reading Comprehension (MCQ)',pomq:'Poetry / Stanza Comprehension (MCQ)',swrite:'Short Guided Writing (مختصر تحریر)',edit:'Paragraph Correction / Editing (پیراگراف کی درستی)',writ:'Composition (Letter / Dialogue / Essay) (مضمون / خط / مکالمہ)',taj:'Tajveedi Qaida – Makharij & Tajweed (تجویدی قاعدہ)',nazra:'Nazra Quran – Recitation (ناظرہ قرآن)',tfsir:'Explanation of Ayat / Themes (آیات کی تشریح / مضامین)',fill:'Fill in the Blanks',tf:'True / False'};
+const TQU={mcq:'کثیر الانتخابی سوالات',mverb:'کثیر الانتخابی — درست فعل',mspell:'کثیر الانتخابی — درست ہجے',mmean:'کثیر الانتخابی — درست معنی',mgram:'کثیر الانتخابی — قواعد',short:'مختصر سوالات کے جوابات',sh2:'مختصر سوالات کے جوابات (حصہ دوم)',sh3:'مختصر سوالات کے جوابات (حصہ سوم)',play:'ڈرامے سے سوالات',trans:'پیراگراف کا ترجمہ',poem:'نظم کا خلاصہ / تشریح',sent:'الفاظ / محاورات کا جملوں میں استعمال',letter:'خط / درخواست',story:'کہانی / مکالمہ',pass:'عبارت اور سوالات',tsent:'جملوں کا ترجمہ / پیراگراف',voice:'آواز تبدیل کریں',ind:'بالواسطہ بیان',essay:'مضمون نویسی',pair:'جوڑے الفاظ کے جملے',poet:'اشعار کی تشریح',para:'پیراگراف کی تشریح',snazm:'نظم کا خلاصہ / مرکزی خیال',ssabq:'سبق کا خلاصہ / مرکزی خیال',gram:'قواعد',comp:'عبارت اور سوالات',vocab:'قرآنی الفاظ کے معنی',ayat:'آیات مبارکہ کا ترجمہ',long:'تفصیلی سوالات',long2:'تفصیلی سوالات (حصہ دوم)',hadith:'احادیث مبارکہ کا ترجمہ',notes:'شخصیات پر مختصر نوٹ',num:'عددی سوالات',tord:'تور جوڑ',wmean:'الفاظ معانی / مترادف و متضاد',wj:'واحد جمع',mm:'مذکر مؤنث',rcmq:'کثیر الانتخابی — عبارت فہمی',pomq:'کثیر الانتخابی — نظم / بند کی فہم',swrite:'مختصر تحریر',edit:'پیراگراف کی درستی / اصلاح',writ:'مضمون نویسی (خط / مکالمہ / پیراگراف)',taj:'تجویدی قاعدہ — مخارج و تجوید',nazra:'ناظرہ قرآن — تلاوت',tfsir:'آیات کی تشریح / مضامین و سبق',fill:'خالی جگہ پُر کریں',tf:'درست یا غلط'};
+const TQM={mcq:1,mverb:1,mspell:1,mmean:1,mgram:1,short:2,sh2:2,sh3:2,play:4,trans:4,poem:5,sent:1,letter:8,story:5,pass:10,tsent:5,voice:1,ind:1,essay:15,pair:1,poet:5,para:10,snazm:5,ssabq:5,gram:5,comp:10,vocab:1,ayat:5,long:9,long2:8,hadith:5,notes:5,num:5,tord:1,wmean:1,wj:1,mm:1,rcmq:1,pomq:1,swrite:5,edit:5,writ:10,taj:10,nazra:10,tfsir:10,fill:1,tf:1};
+const tmLbl=t=>String(TQT[t]||t).replace(/\s*\([^()]*[\u0600-\u06FF][^()]*\)/g,'');
+/* medium: only the English subject is English medium by default, every other subject is Urdu medium. */
+const tmMedAuto=s=>/english|angrez|انگریز|انگلش/i.test(String(s||''))?'e':'u';
+const tmMed=(p,c,s)=>(p&&p.med)||tmMedAuto(s);
+const tmMedSet=v=>{const p=tmPat(tmC(),TM.s);p.med=v=='e'?'e':'u';save();render()};
+const tmQLbl=(t,med)=>med=='u'?(TQU[t]||t):tmLbl(t);
+/* Urdu headings for the board pattern sections that have an English heading. */
+const TMH2U={'MCQ (a) — Correct form of the verb':'کثیر الانتخابی (a) — درست فعل','MCQ (b) — Correct spelling':'کثیر الانتخابی (b) — درست ہجے','MCQ (c) — Correct meaning':'کثیر الانتخابی (c) — درست معنی','MCQ (d) — Correct option (grammar)':'کثیر الانتخابی (d) — قواعد کے مطابق درست جواب','Short Answers (Q-2 Part A)':'مختصر جوابات (سوال ۲ حصہ الف)','Questions from the Play (Q-2 Part B)':'ڈرامے سے سوالات (سوال ۲ حصہ ب)','Short Questions (Part 1)':'مختصر سوالات (حصہ اول)','Short Questions (Part 2)':'مختصر سوالات (حصہ دوم)','Short Questions (Part 3)':'مختصر سوالات (حصہ سوم)','Long Questions (Part 1)':'تفصیلی سوالات (حصہ اول)','Long Questions (Part 2)':'تفصیلی سوالات (حصہ دوم)','SLO-based MCQs':'SLO پر مبنی کثیر الانتخابی سوالات','Word Meanings / Vocabulary':'الفاظ معانی / ذخیرہ الفاظ','Basic Grammar':'بنیادی قواعد','Reading Comprehension (MCQ)':'عبارت فہمی (کثیر الانتخابی)','Sentence Building':'جملہ سازی','Reading Comprehension (Questions)':'عبارت فہمی (سوالات)','Short Guided Writing':'مختصر رہنمائی والی تحریر','Tor Jor (تور جوڑ)':'تور جوڑ','Alfaz Maani / Mutradif / Mutazad':'الفاظ معانی / مترادف و متضاد','Wahid / Jama (واحد جمع)':'واحد جمع','Muzakar / Muannas (مذکر مؤنث)':'مذکر مؤنث','Short Writing (مختصر تحریر)':'مختصر تحریر','Objective – SLO-based MCQs':'معروضی — SLO پر مبنی کثیر الانتخابی سوالات','Objective – Prose Comprehension (MCQ)':'معروضی — نثری عبارت فہمی (کثیر الانتخابی)','Objective – Poetry / Stanza Comprehension (MCQ)':'معروضی — نظم / بند کی فہم (کثیر الانتخابی)','Language – Paragraph Correction / Editing':'زبان — پیراگراف کی درستی / اصلاح','Language – Comprehension Questions':'زبان — عبارت فہمی کے سوالات','Language – Poem Paraphrasing':'زبان — نظم کی تشریح','Language – Sentence Building / Grammar':'زبان — جملہ سازی / قواعد','Writing – Composition (Letter / Dialogue / Paragraph / Essay)':'تحریر — مضمون (خط / مکالمہ / پیراگراف / مضمون)','Objective – Grammar / Vocabulary / Comprehension MCQs':'معروضی — قواعد / الفاظ / فہم کے کثیر الانتخابی سوالات','Objective – Passage Comprehension (MCQ)':'معروضی — عبارت فہمی (کثیر الانتخابی)','Objective – Grammar MCQs':'معروضی — قواعد کے کثیر الانتخابی سوالات','Language – Comprehension Answers':'زبان — عبارت فہمی کے جوابات','Language – Alfaz Maani / Mutradif / Mutazad':'زبان — الفاظ معانی / مترادف و متضاد','Language – Sentence Building':'زبان — جملہ سازی','Writing – Letter / Application':'تحریر — خط / درخواست','Writing – Essay / Composition':'تحریر — مضمون / انشا','Tajveedi Qaida – Recitation, Makharij & Tajweed':'تجویدی قاعدہ — تلاوت، مخارج و تجوید','Nazra Quran – Recitation (Accuracy)':'ناظرہ قرآن — تلاوت (درستی)','Makharij & Tajweed Rules':'مخارج و تجوید کے قواعد','Objective – Word Meanings / Key Terms / Recall (MCQ)':'معروضی — الفاظ معانی / کلیدی اصطلاحات / یادداشت (کثیر الانتخابی)','Quranic Words – Meanings':'قرآنی الفاظ کے معانی','Translation of Ayat':'آیات کا ترجمہ','Explanation of Meanings / Themes / Lessons':'معانی / مضامین / سبق کی وضاحت'};
+const tmHead=(sec,med)=>med=='u'?(sec.hu||TMH2U[sec.h]||TQU[sec.t]||sec.t):(sec.h||tmLbl(sec.t));
+const TPI={mcq:'Choose the correct option and fill the bubble.',mverb:'Choose the correct form of the verb.',mspell:'Choose the word with the correct spelling.',mmean:'Choose the correct meaning of the underlined word.',mgram:'Choose the correct option according to the grammar.',short:'Write short answers to the following questions.',sh2:'Write short answers to the following questions.',sh3:'Write short answers to the following questions.',play:'Answer the following questions from the play.',trans:'Translate the following paragraphs into Urdu / Rewrite into simple English.',poem:'Write down the summary of the poem / Explain the stanza with reference to the context.',sent:'Use the following words / phrases / idioms in your own sentences.',letter:'Write a letter / an application / a story / a dialogue.',story:'Write a story / a dialogue.',pass:'Read the passage and answer the questions given at the end.',tsent:'Translate the following sentences into English / Write a paragraph of ten sentences.',voice:'Change the voice of the following sentences.',ind:'Change the following sentences into indirect narration.',essay:'Write an essay / a paragraph on the given topic.',pair:'Use the following pairs of words in your own sentences.',poet:'Explain the following verses with reference to the context.',para:'Explain the following paragraph with reference to the context.',snazm:'Write the summary / central idea of the poem.',ssabq:'Write the summary / central idea of the lesson.',gram:'Answer the following questions according to the grammar.',comp:'Read the following passage and answer the questions given at the end.',vocab:'Write the meanings of the following Quranic words.',ayat:'Translate the following verses with correct idiomatic translation.',long:'Write detailed answers to the following questions.',long2:'Write detailed answers to the following questions.',hadith:'Translate the following ahadith.',notes:'Write short notes on the following personalities.',num:'Solve the following numerical problems.',tord:'Join the following letters / words to make correct words.',wmean:'Write the meanings / synonyms / antonyms of the following words.',wj:'Write the singular / plural of the following words.',mm:'Write the masculine / feminine of the following words.',rcmq:'Read the passage and choose the correct option.',pomq:'Read the poem / stanza and choose the correct option.',swrite:'Write a few sentences / a short paragraph on the given topic.',edit:'Correct / edit the following paragraph.',writ:'Write a letter / a dialogue / a paragraph / an essay on the given topic.',taj:'Recite the Tajveedi Qaida portion with correct makharij and tajweed.',nazra:'Recite the given portion of the Holy Quran with correct makharij and tajweed.',tfsir:'Explain the meanings, themes and lessons of the following verses.',fill:'Fill in the blanks.',tf:'Write True or False.'};
+const TPU={mcq:'درست جواب کا انتخاب کریں۔',mverb:'درست فعل کا انتخاب کریں۔',mspell:'درست ہجے والا لفظ منتخب کریں۔',mmean:'نمایاں لفظ کے درست معنی منتخب کریں۔',mgram:'قواعد کے مطابق درست جواب منتخب کریں۔',short:'درج ذیل سوالات کے مختصر جوابات تحریر کریں۔',sh2:'درج ذیل سوالات کے مختصر جوابات تحریر کریں۔',sh3:'درج ذیل سوالات کے مختصر جوابات تحریر کریں۔',play:'ڈرامے سے متعلق درج ذیل سوالات کے جوابات دیں۔',trans:'درج ذیل پیراگراف کا اردو میں ترجمہ کریں / آسان انگریزی میں دوبارہ لکھیں۔',poem:'درج ذیل نظم کا خلاصہ لکھیں / اشعار کی سیاق و سباق کے حوالے سے تشریح کریں۔',sent:'درج ذیل الفاظ / محاورات کو اپنے جملوں میں استعمال کریں۔',letter:'خط / درخواست / کہانی / مکالمہ تحریر کریں۔',story:'کہانی / مکالمہ تحریر کریں۔',pass:'درج ذیل عبارت پڑھ کر آخر میں دیے گئے سوالات کے جوابات دیں۔',tsent:'درج ذیل جملوں کا انگریزی میں ترجمہ کریں / دس جملوں کا پیراگراف لکھیں۔',voice:'درج ذیل جملوں کی آواز تبدیل کریں۔',ind:'درج ذیل جملوں کو بالواسطہ بیان میں تبدیل کریں۔',essay:'درج ذیل عنوان پر مضمون / پیراگراف تحریر کریں۔',pair:'درج ذیل جوڑے الفاظ کو اپنے جملوں میں استعمال کریں۔',poet:'درج ذیل اشعار کی سیاق و سباق کے حوالے سے تشریح کریں۔',para:'درج ذیل پیراگراف کی سیاق و سباق کے حوالے سے تشریح کریں۔',snazm:'درج ذیل نظم کا خلاصہ / مرکزی خیال تحریر کریں۔',ssabq:'درج ذیل سبق کا خلاصہ / مرکزی خیال تحریر کریں۔',gram:'قواعد کے مطابق درج ذیل سوالات کے جوابات دیں۔',comp:'درج ذیل عبارت پڑھ کر اس کے آخر میں دیے گئے سوالات کے جوابات لکھیں۔',vocab:'درج ذیل قرآنی الفاظ کے معنی لکھیں۔',ayat:'درج ذیل آیات مبارکہ کا با محاورہ درست ترجمہ کریں۔',long:'درج ذیل سوالات کے تفصیلی جوابات تحریر کریں۔',long2:'درج ذیل سوالات کے تفصیلی جوابات تحریر کریں۔',hadith:'درج ذیل احادیث مبارکہ کا ترجمہ کریں۔',notes:'درج ذیل شخصیات پر مختصر نوٹ لکھیں۔',num:'درج ذیل عددی سوالات حل کریں۔',tord:'درج ذیل حروف / الفاظ کو ملا کر درست الفاظ بنائیں۔',wmean:'درج ذیل الفاظ کے معنی / مترادف / متضاد لکھیں۔',wj:'درج ذیل الفاظ کی واحد / جمع لکھیں۔',mm:'درج ذیل الفاظ کی مذکر / مؤنث لکھیں۔',rcmq:'درج ذیل عبارت پڑھ کر درست جواب کا انتخاب کریں۔',pomq:'درج ذیل نظم / بند پڑھ کر درست جواب کا انتخاب کریں۔',swrite:'درج ذیل عنوان پر چند جملے / مختصر پیراگراف لکھیں۔',edit:'درج ذیل پیراگراف کی درستی / اصلاح کریں۔',writ:'درج ذیل عنوان پر خط / مکالمہ / پیراگراف / مضمون لکھیں۔',taj:'تجویدی قاعدہ کا سبق درست مخارج اور تجوید کے ساتھ پڑھ کر سنائیں۔',nazra:'قرآن مجید کا دیا گیا حصہ درست مخارج اور تجوید کے ساتھ تلاوت کریں۔',tfsir:'درج ذیل آیات کے معنی، مضامین اور سبق کی وضاحت کریں۔',fill:'خالی جگہ پُر کریں۔',tf:'درست یا غلط لکھیں۔'};
+/* PECTAA 2027 paper patterns. o = questions printed in the paper, a = questions the student attempts, m = marks of each. */
+const PATS={
+ u9:{n:'Urdu 9 – PECTAA 2027',mk:75,tm:'2 Hours 10 Minutes',s:[
+  {t:'mcq',o:15,a:15,m:1},
+  {t:'poet',o:3,a:2,m:5},
+  {t:'para',o:1,a:1,m:10},
+  {t:'short',o:8,a:5,m:2},
+  {t:'snazm',o:1,a:1,m:5},
+  {t:'ssabq',o:1,a:1,m:5},
+  {t:'letter',o:1,a:1,m:10},
+  {t:'story',o:1,a:1,m:5},
+  {t:'gram',o:1,a:1,m:5}]},
+ u10:{n:'Urdu 10 – PECTAA 2027',mk:75,tm:'2 Hours 10 Minutes',s:[
+  {t:'mcq',o:15,a:15,m:1},
+  {t:'poet',o:3,a:2,m:5},
+  {t:'para',o:1,a:1,m:10},
+  {t:'short',o:8,a:5,m:2},
+  {t:'snazm',o:1,a:1,m:5},
+  {t:'essay',o:3,a:1,m:15},
+  {t:'comp',o:1,a:1,m:10}]},
+ e9:{n:'English 9 – PECTAA 2027',mk:75,tm:'2 Hours 30 Minutes',s:[
+  {t:'mverb',o:5,a:5,m:1,h:'MCQ (a) — Correct form of the verb'},
+  {t:'mspell',o:4,a:4,m:1,h:'MCQ (b) — Correct spelling'},
+  {t:'mmean',o:5,a:5,m:1,h:'MCQ (c) — Correct meaning'},
+  {t:'mgram',o:5,a:5,m:1,h:'MCQ (d) — Correct option (grammar)'},
+  {t:'short',o:5,a:3,m:2,h:'Short Answers (Q-2 Part A)'},
+  {t:'play',o:2,a:1,m:4,h:'Questions from the Play (Q-2 Part B)'},
+  {t:'trans',o:3,a:2,m:4},
+  {t:'poem',o:2,a:1,m:5},
+  {t:'sent',o:8,a:5,m:1},
+  {t:'letter',o:1,a:1,m:8},
+  {t:'pass',o:1,a:1,m:10},
+  {t:'tsent',o:2,a:1,m:5},
+  {t:'voice',o:5,a:5,m:1}]},
+ e10:{n:'English 10 – PECTAA 2027',mk:75,tm:'2 Hours 30 Minutes',s:[
+  {t:'mverb',o:5,a:5,m:1,h:'MCQ (a) — Correct form of the verb'},
+  {t:'mspell',o:4,a:4,m:1,h:'MCQ (b) — Correct spelling'},
+  {t:'mmean',o:5,a:5,m:1,h:'MCQ (c) — Correct meaning'},
+  {t:'mgram',o:5,a:5,m:1,h:'MCQ (d) — Correct option (grammar)'},
+  {t:'short',o:8,a:5,m:2},
+  {t:'trans',o:2,a:1,m:8},
+  {t:'poem',o:2,a:1,m:5},
+  {t:'essay',o:3,a:1,m:15},
+  {t:'ind',o:8,a:5,m:1},
+  {t:'pair',o:8,a:5,m:1},
+  {t:'tsent',o:2,a:1,m:8}]},
+ tj:{n:'Tarjuma-tul-Quran 9–10',mk:50,tm:'2 Hours',s:[
+  {t:'mcq',o:10,a:10,m:1},
+  {t:'short',o:8,a:5,m:2},
+  {t:'vocab',o:8,a:5,m:1},
+  {t:'ayat',o:5,a:3,m:5},
+  {t:'long',o:2,a:1,m:10}]},
+ isl:{n:'Islamiat – PECTAA 2027',mk:100,tm:'3 Hours',s:[
+  {t:'mcq',o:20,a:20,m:1},
+  {t:'short',o:9,a:6,m:2,h:'Short Questions (Part 1)'},
+  {t:'sh2',o:9,a:6,m:2,h:'Short Questions (Part 2)'},
+  {t:'sh3',o:12,a:8,m:2,h:'Short Questions (Part 3)'},
+  {t:'hadith',o:4,a:2,m:5},
+  {t:'notes',o:4,a:2,m:5},
+  {t:'long',o:4,a:2,m:10}]},
+ pak:{n:'Pakistan Studies 10 – PECTAA 2027',mk:100,tm:'3 Hours',s:[
+  {t:'mcq',o:20,a:20,m:1},
+  {t:'short',o:12,a:8,m:2,h:'Short Questions (Part 1)'},
+  {t:'sh2',o:12,a:8,m:2,h:'Short Questions (Part 2)'},
+  {t:'sh3',o:13,a:9,m:2,h:'Short Questions (Part 3)'},
+  {t:'long',o:5,a:3,m:10}]},
+ math:{n:'Mathematics 9–10 – PECTAA 2027',mk:75,tm:'2 Hours 30 Minutes',s:[
+  {t:'mcq',o:15,a:15,m:1},
+  {t:'short',o:9,a:6,m:2,h:'Short Questions (Part 1)'},
+  {t:'sh2',o:9,a:6,m:2,h:'Short Questions (Part 2)'},
+  {t:'sh3',o:9,a:6,m:2,h:'Short Questions (Part 3)'},
+  {t:'long',o:3,a:2,m:8,h:'Long Questions (Part 1)'},
+  {t:'long2',o:2,a:1,m:8,h:'Long Questions (Part 2)'}]},
+ cs:{n:'Computer Science 9–10 – PECTAA 2027',mk:50,tm:'2 Hours',s:[
+  {t:'mcq',o:10,a:10,m:1},
+  {t:'short',o:6,a:4,m:2,h:'Short Questions (Part 1)'},
+  {t:'sh2',o:6,a:4,m:2,h:'Short Questions (Part 2)'},
+  {t:'sh3',o:6,a:4,m:2,h:'Short Questions (Part 3)'},
+  {t:'long',o:3,a:2,m:8}]},
+ sci:{n:'Physics / Chemistry / Biology / Science – PECTAA 2027',mk:60,tm:'2 Hours',s:[
+  {t:'mcq',o:12,a:12,m:1},
+  {t:'short',o:8,a:5,m:2,h:'Short Questions (Part 1)'},
+  {t:'sh2',o:8,a:5,m:2,h:'Short Questions (Part 2)'},
+  {t:'sh3',o:8,a:5,m:2,h:'Short Questions (Part 3)'},
+  {t:'long',o:3,a:2,m:9}]},
+ epri:{n:'English 1–7 – PECTAA 2027',mk:50,tm:'1 Hour 30 Minutes',s:[
+  {t:'mcq',o:10,a:10,m:1,h:'SLO-based MCQs'},
+  {t:'wmean',o:5,a:5,m:1,h:'Word Meanings / Vocabulary'},
+  {t:'gram',o:5,a:5,m:1,h:'Basic Grammar'},
+  {t:'rcmq',o:5,a:5,m:1,h:'Reading Comprehension (MCQ)'},
+  {t:'sent',o:5,a:5,m:2,h:'Sentence Building'},
+  {t:'comp',o:1,a:1,m:10,h:'Reading Comprehension (Questions)'},
+  {t:'swrite',o:1,a:1,m:5,h:'Short Guided Writing'}]},
+ upri:{n:'Urdu 1–7 – PECTAA 2027',mk:50,tm:'1 Hour 30 Minutes',s:[
+  {t:'mcq',o:10,a:10,m:1,h:'SLO-based MCQs'},
+  {t:'tord',o:5,a:5,m:1,h:'Tor Jor (تور جوڑ)'},
+  {t:'wmean',o:5,a:5,m:1,h:'Alfaz Maani / Mutradif / Mutazad'},
+  {t:'wj',o:5,a:5,m:1,h:'Wahid / Jama (واحد جمع)'},
+  {t:'mm',o:5,a:5,m:1,h:'Muzakar / Muannas (مذکر مؤنث)'},
+  {t:'comp',o:1,a:1,m:10,h:'Reading Comprehension (Questions)'},
+  {t:'swrite',o:1,a:1,m:10,h:'Short Writing (مختصر تحریر)'}]},
+ e8:{n:'English 8 – PECTAA 2027',mk:100,tm:'3 Hours',s:[
+  {t:'mcq',o:20,a:20,m:1,h:'Objective – SLO-based MCQs'},
+  {t:'rcmq',o:10,a:10,m:1,h:'Objective – Prose Comprehension (MCQ)'},
+  {t:'pomq',o:10,a:10,m:1,h:'Objective – Poetry / Stanza Comprehension (MCQ)'},
+  {t:'edit',o:1,a:1,m:5,h:'Language – Paragraph Correction / Editing'},
+  {t:'comp',o:1,a:1,m:10,h:'Language – Comprehension Questions'},
+  {t:'poem',o:1,a:1,m:5,h:'Language – Poem Paraphrasing'},
+  {t:'sent',o:5,a:5,m:2,h:'Language – Sentence Building / Grammar'},
+  {t:'writ',o:3,a:1,m:30,h:'Writing – Composition (Letter / Dialogue / Paragraph / Essay)'}]},
+ u8:{n:'Urdu 8 – PECTAA 2027',mk:100,tm:'3 Hours',s:[
+  {t:'mcq',o:20,a:20,m:1,h:'Objective – Grammar / Vocabulary / Comprehension MCQs'},
+  {t:'rcmq',o:10,a:10,m:1,h:'Objective – Passage Comprehension (MCQ)'},
+  {t:'gram',o:10,a:10,m:1,h:'Objective – Grammar MCQs'},
+  {t:'comp',o:1,a:1,m:10,h:'Language – Comprehension Answers'},
+  {t:'wmean',o:5,a:5,m:2,h:'Language – Alfaz Maani / Mutradif / Mutazad'},
+  {t:'sent',o:5,a:5,m:2,h:'Language – Sentence Building'},
+  {t:'letter',o:1,a:1,m:10,h:'Writing – Letter / Application'},
+  {t:'essay',o:1,a:1,m:20,h:'Writing – Essay / Composition'}]},
+ taj1:{n:'Tajveedi Qaida – Class 1 (Oral)',mk:50,tm:'15 Minutes',s:[
+  {t:'taj',o:1,a:1,m:50,h:'Tajveedi Qaida – Recitation, Makharij & Tajweed'}]},
+ nazra:{n:'Nazra Quran – Classes 2–5 (Oral)',mk:50,tm:'15 Minutes',s:[
+  {t:'nazra',o:2,a:2,m:20,h:'Nazra Quran – Recitation (Accuracy)'},
+  {t:'taj',o:1,a:1,m:10,h:'Makharij & Tajweed Rules'}]},
+ tj68:{n:'Tarjuma-tul-Quran 6–8',mk:50,tm:'2 Hours',s:[
+  {t:'mcq',o:10,a:10,m:1,h:'Objective – Word Meanings / Key Terms / Recall (MCQ)'},
+  {t:'vocab',o:5,a:5,m:1,h:'Quranic Words – Meanings'},
+  {t:'ayat',o:5,a:3,m:5,h:'Translation of Ayat'},
+  {t:'tfsir',o:4,a:2,m:10,h:'Explanation of Meanings / Themes / Lessons'}]},
+ general:{n:'School test / General (50 marks)',mk:50,tm:'2 Hours',s:[
+  {t:'mcq',o:10,a:10,m:1},
+  {t:'short',o:5,a:5,m:4},
+  {t:'long',o:3,a:2,m:10}]}};
+let TM={c:'',s:'',v:'bank',ch:'',sel:{},hd:{t:'',d:'',tm:''}};
+const tmKey=(c,s)=>'qb_'+c.id+'_'+S.subjects.indexOf(s);
+const tmBank=(c,s)=>{const k=tmKey(c,s);return RS[k]&&RS[k].q?RS[k].q:[]};
+function tmSave(c,s,q){const k=tmKey(c,s);RS[k]={q};DT[k]=1;sv('ttres',RS);sv('ttdirty',DT);pushR(k)}
+const tmC=()=>S.classes.find(x=>x.id==TM.c);
+const tmReset=()=>{TM.ch='';TM.sel={}};
+const tmGrade=n=>{const z=String(n||'');if(/نرسری|nursery/i.test(z))return 0;if(/نہم|نویں|\b9/.test(z))return 9;if(/دہم|دسویں|\b10/.test(z))return 10;if(/ہشتم|آٹھویں|\b8/.test(z))return 8;if(/ہفتم|ساتویں|\b7/.test(z))return 7;if(/ششم|چھٹی|جناح|اقبال|\b6/.test(z))return 6;if(/پنجم|پانچویں|\b5/.test(z))return 5;if(/چہارم|چوتھی|\b4/.test(z))return 4;if(/سوم|تیسری|\b3/.test(z))return 3;if(/دوم|دوسری|\b2/.test(z))return 2;if(/اول|پہلی|\b1/.test(z))return 1;return 0};
+function tmPatAuto(cn,s){const g=tmGrade(cn),z=String(s||'');
+ if(/املاء/.test(z))return 'general';
+ if(/ناظرہ/.test(z))return g<=1?'taj1':'nazra';
+ if(/ترجم|tarjuma|quran|قرآن/i.test(z))return (g>=6&&g<=8)?'tj68':'tj';
+ if(g>=0&&g<=8){
+  if(/english|انگریز|انگلش/i.test(z))return g==8?'e8':'epri';
+  if(/اردو|urdu/i.test(z))return g==8?'u8':'upri';
+  return 'general'}
+ if(g==9||g==10){
+  if(/english|انگریز|انگلش|انگلش/i.test(z))return g==10?'e10':'e9';
+  if(/اردو|urdu/i.test(z))return g==10?'u10':'u9';
+  if(/اسلامیات|اسلامی|islamiat/i.test(z))return 'isl';
+  if(/پاکستان|مطالعہ|pakistan|pak stud/i.test(z))return 'pak';
+  if(/ریاضی|math/i.test(z))return 'math';
+  if(/کمپیوٹر|comput/i.test(z))return 'cs';
+  if(/فزکس|کیمسٹری|بائیو|سائنس|physics|chem|bio|science/i.test(z))return 'sci'}
+ return 'general'}
+const tmPKey=(c,s)=>'pat_'+c.id+'_'+S.subjects.indexOf(s);
+function tmPat(c,s){
+ const k=tmPKey(c,s);
+ if(!(S.tmp&&S.tmp[k])){const id=tmPatAuto(c.name,s),b=PATS[id]||PATS.general;
+  S.tmp=S.tmp||{};S.tmp[k]={id:id,med:tmMedAuto(s),mk:b.mk,tm:b.tm,s:b.s.map(x=>Object.assign({},x))}}
+ const p=S.tmp[k];
+ if(p.id=='general'){const a=tmPatAuto(c.name,s),g=PATS.general;
+  const same=p.s&&p.s.length==g.s.length&&p.s.every((x,i)=>x.t==g.s[i].t&&(+x.o||0)==g.s[i].o&&(+x.a||0)==g.s[i].a&&(+x.m||1)==g.s[i].m&&!x.h);
+  if(a!='general'&&same){const b=PATS[a];p.id=a;p.mk=b.mk;p.tm=b.tm;p.s=b.s.map(x=>Object.assign({},x))}}
+ return p}
+const tmSecOf=(p,t)=>p.s.find(x=>x.t==t);
+function tmSetSec(i,k,v){const p=tmPat(tmC(),TM.s);if(!p.s[i])return;p.s[i][k]=Math.max(k=='m'?1:0,+v||0);save();
+ const s=p.s[i],e=$('#secT'+i);if(e)e.textContent=(+s.a||0)+' × '+(+s.m||0)+' = '+(+s.a||0)*(+s.m||0);tmTot()}
+function tmPickPat(){const p=tmPat(tmC(),TM.s),id=$('#tmpat').value,b=PATS[id];if(!b)return;
+ p.id=id;p.mk=b.mk;p.tm=b.tm;p.s=b.s.map(x=>Object.assign({},x));TM.hd.tm=b.tm;TM.sel={};save();render()}
+function tmPatReset(){const c=tmC();if(!confirm('Reset the paper pattern of this class + subject to the board pattern?'))return;
+ const k=tmPKey(c,TM.s);if(S.tmp)delete S.tmp[k];TM.sel={};save();render()}
+function tmAddSec(){const t=$('#tmnt').value;if(!t)return;const p=tmPat(tmC(),TM.s);p.s.push({t:t,o:1,a:1,m:TQM[t]||1});save();render()}
+function tmDelSec(i){const p=tmPat(tmC(),TM.s);if(p.s.length<2)return;if(!confirm('Remove this section from the paper pattern?'))return;p.s.splice(i,1);save();render()}
+function tmMoveSec(i,d){const p=tmPat(tmC(),TM.s),j=i+d;if(j<0||j>=p.s.length)return;const a=p.s[i];p.s[i]=p.s[j];p.s[j]=a;save();render()}
+const tmIsM=t=>['mcq','mverb','mspell','mmean','mgram','rcmq','pomq','fill','tf'].includes(t);
+const tmTy=u=>{const t=$('#tq_t').value,mc=tmIsM(t)&&t!='tf';
+ if($('#tq_o'))$('#tq_o').style.display=mc?'':'none';
+ if($('#tq_tf'))$('#tq_tf').style.display=t=='tf'?'':'none';
+ if(u&&$('#tq_m')){const sec=tmSecOf(tmPat(tmC(),TM.s),t);$('#tq_m').value=sec?sec.m:(TQM[t]||1)}
+ if(mc&&$('#tq_o'))$('#tq_o').querySelectorAll('label').forEach((l,j)=>{if(l.textContent.indexOf('Option')==0)l.textContent='Option '+['A','B','C','D'][j]})};
+function tmEdit(i){const c=tmC(),s=TM.s,q=tmBank(c,s),p=tmPat(c,s),med=tmMed(p,c,s),LT=['A','B','C','D'];
+ const empty=p.s.find(sec=>!q.some(x=>x.t==sec.t))||p.s[0];
+ const x=i>=0?q[i]:{t:empty.t,ch:(q.length?q[q.length-1].ch:''),q:'',o:['','','',''],a:0,m:(tmSecOf(p,empty.t)||{}).m||1};
+ const opts=p.s.map((sec,j)=>'<option value="'+sec.t+'"'+(sec.t==x.t?' selected':'')+'>Q'+(j+1)+' · '+esc(tmHead(sec,med))+'</option>').join('')+(x.t&&!tmSecOf(p,x.t)?'<option value="'+esc(x.t)+'" selected>'+esc(tmQLbl(x.t,med))+' (old)</option>':'');
+ const chs=[...new Set(q.map(y=>y.ch).filter(Boolean))];
+ const L=med=='u'?{ty:'سوال کی قسم (پیپر پیٹرن کے مطابق)',ch:'سبق / یونٹ',q:'سوال',o:'اختیار ',a:'درست جواب',m:'نمبر',T:'درست',F:'غلط'}:{ty:'Question type (as in the paper pattern)',ch:'Chapter / Unit',q:'Question',o:'Option ',a:'Correct answer',m:'Marks',T:'True',F:'False'},OL=med=='u'?['الف','ب','ج','د']:LT;
+ modal(i>=0?'Edit question':'Add question','<label>'+L.ty+'</label><select id=tq_t onchange="tmTy(1)">'+opts+'</select><label>'+L.ch+'</label><input id=tq_ch list=tq_cl value="'+esc(x.ch)+'"><datalist id=tq_cl>'+chs.map(y=>'<option value="'+esc(y)+'">').join('')+'</datalist><label>'+L.q+'</label><textarea id=tq_q dir=auto rows=3 style="width:100%">'+esc(x.q)+'</textarea><div id=tq_o>'+LT.map((l,j)=>'<label>'+L.o+OL[j]+'</label><input id=tq_o'+j+' dir=auto value="'+esc((x.o&&x.o[j])||'')+'">').join('')+'<label>'+L.a+'</label><select id=tq_a>'+LT.map((l,j)=>'<option value='+j+(tmIsM(x.t)&&x.a==j?' selected':'')+'>'+OL[j]+'</option>').join('')+'</select></div><div id=tq_tf style="display:none"><label>'+L.a+'</label><select id=tq_f><option value=1'+(x.t=='tf'&&x.a==1?' selected':'')+'>'+L.T+'</option><option value=0'+(x.t=='tf'&&x.a!=1?' selected':'')+'>'+L.F+'</option></select></div><label>'+L.m+'</label><input id=tq_m type=number min=1 value='+(x.m||1)+'>',
+ ()=>{const t=$('#tq_t').value,qq=$('#tq_q').value.trim();if(!qq)return;
+  const o={t:t,ch:$('#tq_ch').value.trim(),q:qq,m:+$('#tq_m').value||TQM[t]||1};
+  if(tmIsM(t)&&t!='tf'){o.o=[0,1,2,3].map(j=>$('#tq_o'+j).value.trim());o.a=+$('#tq_a').value}
+  if(t=='tf')o.a=+$('#tq_f').value;
+  const n=q.slice();if(i>=0)n[i]=o;else n.push(o);TM.sel={};tmSave(c,s,n)});
+ tmTy(0)}
+function tmDel(i){if(!confirm('Delete this question?'))return;const c=tmC(),q=tmBank(c,TM.s).slice();q.splice(i,1);TM.sel={};tmSave(c,TM.s,q);render()}
+const tmShown=(q,t)=>q.map((x,i)=>i).filter(i=>q[i].t==t&&(!TM.ch||q[i].ch==TM.ch));
+function tmAll(t,on){const q=tmBank(tmC(),TM.s);tmShown(q,t).forEach(i=>TM.sel[i]=!!on);render()}
+function tmAuto(t){const c=tmC(),q=tmBank(c,TM.s),sec=tmSecOf(tmPat(c,TM.s),t);if(!sec)return;
+ const it=tmShown(q,t).slice(),n=Math.min(+sec.o||0,it.length);
+ it.forEach(i=>TM.sel[i]=false);it.sort(()=>Math.random()-.5).slice(0,n).forEach(i=>TM.sel[i]=true);render()}
+function tmAutoAll(){const c=tmC(),q=tmBank(c,TM.s),p=tmPat(c,TM.s);
+ p.s.forEach(sec=>{const it=tmShown(q,sec.t).slice(),n=Math.min(+sec.o||0,it.length);
+  it.forEach(i=>TM.sel[i]=false);it.sort(()=>Math.random()-.5).slice(0,n).forEach(i=>TM.sel[i]=true)});render()}
+function tmCalc(q){const p=tmPat(tmC(),TM.s);let tot=0;const secs=[],known={};
+ p.s.forEach(sec=>{known[sec.t]=1;
+  const it=q.map((x,i)=>i).filter(i=>q[i].t==sec.t&&TM.sel[i]);if(!it.length)return;
+  const m=+sec.m||1,at=Math.min(+sec.a||it.length,it.length);tot+=at*m;
+  secs.push({t:sec.t,it:it,at:at,m:m,h:sec.h,u:sec.hu})});
+ const ex={};q.forEach((x,i)=>{if(!TM.sel[i]||known[x.t])return;(ex[x.t]=ex[x.t]||[]).push(i)});
+ Object.keys(ex).forEach(t=>{const it=ex[t],m=+q[it[0]].m||TQM[t]||1;tot+=it.length*m;secs.push({t:t,it:it,at:it.length,m:m})});
+ return{tot:tot,secs:secs}}
+function tmTot(){const e=$('#tmtot');if(e){const r=tmCalc(tmBank(tmC(),TM.s)),p=tmPat(tmC(),TM.s);
+ e.textContent=r.tot+' / '+p.mk;e.style.color=r.tot==p.mk?'':'#c0392b'}}
+function tmBankV(c,s){const q=tmBank(c,s),p=tmPat(c,s),med=tmMed(p,c,s);
+ let h='<div class=card><div class=row style="justify-content:space-between;align-items:center"><button class=btn onclick="tmEdit(-1)">+ Add question</button><span class=note>Paper pattern: <b>'+esc(PATS[p.id]?PATS[p.id].n:p.id)+'</b> · '+p.mk+' marks</span></div>';
+ h+='<div class=row>'+p.s.map((sec,j)=>{const n=q.filter(x=>x.t==sec.t).length,ok=n>=sec.o;
+  return '<span class=chip style="'+(ok?'':'border:1px solid #c0392b;color:#c0392b')+'">Q'+(j+1)+' '+esc(tmHead(sec,med))+': '+n+' / '+sec.o+'</span>'}).join('')+'</div></div>';
+ if(!q.length)return h+'<p class=note>No questions yet. The type list above is the paper pattern of this class and subject. Add questions chapter wise; they are saved in the cloud and can be used on any device.</p>';
+ return h+'<p class=note>'+q.length+' questions in the bank</p><div style="overflow-x:auto"><table><tr><th>#</th><th>Type</th><th>Chapter</th><th>Question</th><th>Marks</th><th></th></tr>'+q.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(tmHead(tmSecOf(p,x.t)||{t:x.t},med))+'</td><td>'+esc(x.ch)+'</td><td dir=auto>'+esc(x.q.slice(0,90))+'</td><td>'+x.m+'</td><td><button class=btn onclick="tmEdit('+i+')">Edit</button> <button class="btn r" onclick="tmDel('+i+')">Delete</button></td></tr>').join('')+'</table></div>'}
+function tmSecCard(c,s,sec,j,q,sl,adm){
+ const med=tmMed(tmPat(c,s),c,s),it=tmShown(q,sec.t),tot=(+sec.a||0)*(+sec.m||0),n=it.filter(i=>sl[i]).length;
+ let h='<div class=card><div class=row style="justify-content:space-between;align-items:center"><h3 style="margin:0">Q'+(j+1)+' · '+esc(tmHead(sec,med))+'</h3><b id="secT'+j+'" style="color:var(--pri)">'+(+sec.a||0)+' × '+(+sec.m||0)+' = '+tot+'</b></div>';
+ h+='<div class=row><label class=lb>Questions in paper <input type=number min=0 style="width:80px" value="'+(+sec.o||0)+'" oninput="tmSetSec('+j+',\'o\',this.value)"></label><label class=lb>Student attempts <input type=number min=0 style="width:80px" value="'+(+sec.a||0)+'" oninput="tmSetSec('+j+',\'a\',this.value)"></label><label class=lb>Marks each <input type=number min=1 style="width:80px" value="'+(+sec.m||1)+'" oninput="tmSetSec('+j+',\'m\',this.value)"></label>'+(adm?'<button class="btn g" onclick="tmMoveSec('+j+',-1)" title="Move up">▲</button><button class="btn g" onclick="tmMoveSec('+j+',1)" title="Move down">▼</button><button class="btn r" onclick="tmDelSec('+j+')">Remove</button>':'')+'</div>';
+ h+='<div class=row><button class=btn onclick="tmAuto(\''+sec.t+'\')">Auto pick '+(+sec.o||0)+'</button><button class="btn g" onclick="tmAll(\''+sec.t+'\',1)">Select all</button><button class="btn g" onclick="tmAll(\''+sec.t+'\',0)">Clear</button><span class=note>'+it.length+' in bank · '+n+' selected</span></div>';
+ if(!it.length)h+='<p class=note>No questions of this type in the bank yet. Add them from the Question bank tab.</p>';
+ h+=it.map(i=>'<label style="display:flex;gap:8px;padding:4px 0;align-items:flex-start"><input type=checkbox '+(sl[i]?'checked ':'')+'onchange="TM.sel['+i+']=this.checked;tmTot()"><span dir=auto>'+esc(q[i].q)+(q[i].ch?' <i class=note>['+esc(q[i].ch)+']</i>':'')+'</span></label>').join('');
+ return h+'</div>'}
+function tmPaperV(c,s){const q=tmBank(c,s);
+ const chs=[...new Set(q.map(y=>y.ch).filter(Boolean))],sl=TM.sel,hd=TM.hd,adm=mode=='admin',p=tmPat(c,s),med=tmMed(p,c,s);
+ if(!hd.tm)hd.tm=p.tm;
+ let h='<div class=card><div class=row><label class=lb>Exam name <input list=tp_tl value="'+esc(hd.t)+'" oninput="TM.hd.t=this.value"></label><datalist id=tp_tl>'+S.terms.map(t=>'<option value="'+esc(t.n)+'">').join('')+'</datalist><label class=lb>Date <input type=date value="'+(hd.d||today())+'" oninput="TM.hd.d=this.value"></label><label class=lb>Time <input value="'+esc(hd.tm)+'" style="width:110px" oninput="TM.hd.tm=this.value"></label></div>';
+ h+='<div class=row><label class=lb>Paper pattern <select id=tmpat onchange="tmPickPat()">'+Object.keys(PATS).map(k=>'<option value="'+k+'"'+(k==p.id?' selected':'')+'>'+esc(PATS[k].n)+(PATS[k].mk&&!/marks/.test(PATS[k].n)?' ('+PATS[k].mk+' marks)':'')+'</option>').join('')+'</select></label><label class=lb>Show chapter <select onchange="TM.ch=this.value;render()"><option value="">All chapters</option>'+chs.map(y=>'<option'+(y==TM.ch?' selected':'')+'>'+esc(y)+'</option>').join('')+'</select></label><button class="btn g" onclick="tmPatReset()">Reset to board pattern</button></div>';
+ h+='<p class=note>Every section below follows the board (PECTAA) pattern: how many questions are printed, how many the student attempts and the marks of each. Change any number for a class test — it is saved for this class and subject.</p></div>';
+ if(!q.length)h+='<p class=note>There are no questions in the bank yet. Add them from the <b>Question bank</b> tab — the paper pattern below is ready.</p>';
+ p.s.forEach((sec,j)=>{h+=tmSecCard(c,s,sec,j,q,sl,adm)});
+ if(adm)h+='<div class=card><div class=row><label class=lb>Add section <select id=tmnt>'+Object.keys(TQT).map(k=>'<option value="'+k+'">'+esc(tmQLbl(k,med))+'</option>').join('')+'</select></label><button class=btn onclick="tmAddSec()">Add section</button></div></div>';
+ const tt=tmCalc(q).tot;
+ h+='<div class=card><div class=row style="justify-content:space-between;align-items:center"><b>Total marks: <span id=tmtot style="color:'+(tt==p.mk?'':'#c0392b')+'">'+tt+' / '+p.mk+'</span></b><button class=btn onclick="tmAutoAll()">Auto fill whole paper</button></div>';
+ if(!(typeof NOP!='undefined'&&NOP))h+='<div class=row><button class=btn onclick="tmPrint(0)">Print question paper</button><button class="btn g" onclick="tmPrint(1)">Print answer key</button></div>';
+ else h+='<p class=note>Printing is available in the web app and the Windows application.</p>';
+ return h+'</div>'}
+function tmPrint(ans){const c=tmC(),q=tmBank(c,TM.s),r=tmCalc(q),p=tmPat(c,TM.s),secs=r.secs;
+ if(!secs.length){alert('Select some questions first.');return}
+ const ur=tmMed(p,c,TM.s)=='u',
+ L=ur?{tm:'وقت',mk:'کل نمبر',nm:'نام',rn:'رول نمبر',dt:'تاریخ',cl:'جماعت',sb:'مضمون',q:'سوال نمبر',any:'کوئی سے',key:'جوابی کنجی',T:'درست',F:'غلط',o:['الف','ب','ج','د'],u:TPU}:{tm:'Time',mk:'Max Marks',nm:'Name',rn:'Roll No.',dt:'Date',cl:'Class',sb:'Subject',q:'Q.',any:'Attempt any',key:'Answer Key',T:'True',F:'False',o:['A','B','C','D'],u:TPI};
+ const utm=s=>String(s||'').replace(/Hours?/gi,'گھنٹے').replace(/Minutes?/gi,'منٹ');
+ const hd=(S.logo?'<img src="'+S.logo+'" style="height:60px;float:'+(ur?'right':'left')+'">':'')+'<div style="text-align:center"><div style="font-size:18px;font-weight:bold">'+esc(G('hdr'))+'</div><div style="font-size:16px;font-weight:bold">'+esc(TM.hd.t)+'</div></div><div style="clear:both"></div><table style="width:100%;margin:6px 0;border-collapse:collapse"><tr><td>'+L.cl+': <b>'+esc(c.name)+'</b></td><td>'+L.sb+': <b>'+esc(TM.s)+'</b></td><td>'+L.tm+': <b>'+esc(ur?utm(TM.hd.tm):TM.hd.tm)+'</b></td><td>'+L.mk+': <b>'+r.tot+'</b></td></tr><tr><td colspan=2>'+L.nm+': ______________________</td><td>'+L.rn+': ________</td><td>'+L.dt+': '+(TM.hd.d||today())+'</td></tr></table><hr>';
+ let n=0,body='';
+ secs.forEach(sc=>{n++;const t=sc.t,sec=tmSecOf(p,t)||{};
+  if(ans){const it=sc.it.filter(i=>q[i].o&&q[i].o.length);
+   if(!it.length)return;
+   body+='<p><b>'+L.q+' '+n+' ('+(ur?(sec.hu||TMH2U[sec.h]||TQU[t]||t):(sec.h||TQT[t]||t))+')</b>: '+it.map((i,k)=>(k+1)+' - '+L.o[q[i].a]).join(' &nbsp; ')+'</p>';return}
+  const hh=ur?(sec.hu||TMH2U[sec.h]||TQU[t]||TQT[t]||t):(sec.h||TQT[t]||t);
+  body+='<p style="font-weight:bold;margin:14px 0 3px">'+L.q+' '+n+': '+hh+(sc.at<sc.it.length?' ('+L.any+' '+sc.at+')':'')+'<span style="float:'+(ur?'left':'right')+'">'+sc.at+' × '+sc.m+' = '+sc.at*sc.m+'</span></p>';
+  const ins=(L.u[t]||'');
+  if(ins)body+='<p style="margin:0 0 6px;font-style:italic">'+ins+'</p>';
+  sc.it.forEach((i,k)=>{const x=q[i];
+   body+='<div style="margin:'+((x.o&&x.o.length)||t=='short'||t=='sh2'||t=='sh3'?'5px':'10px')+' 0">'+(k+1)+'. <span dir=auto style="white-space:pre-wrap">'+esc(x.q)+'</span>'+(t=='tf'?' &nbsp; (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)':'')+((x.o&&x.o.length)?'<div style="display:flex;flex-wrap:wrap;margin-top:3px">'+x.o.map((o,j)=>'<span dir=auto style="width:25%;min-width:110px">('+L.o[j]+') '+esc(o)+'</span>').join('')+'</div>':'')+'</div>'})});
+ showPrint('<div dir='+(ur?'rtl':'ltr')+' style="font-size:15px;line-height:1.7">'+hd+(ans?'<h3 style="text-align:center">'+L.key+'</h3>':'')+body+'</div>',0)}
+function rTm(){
+ const adm=mode=='admin';
+ if(!adm&&!ME)return '<div class=card><p class=note>Select your name first. A teacher can make tests only for his own classes and subjects.</p><button class=btn onclick="pickMe()">Select teacher</button></div>';
+ const cl=S.classes.filter(c=>mySubs(c).length);
+ if(!cl.length)return '<p class=note>No class / subject is assigned to you in the timetable yet.</p>';
+ const c=cl.find(x=>x.id==TM.c)||cl[0];TM.c=c.id;
+ const ss=mySubs(c);if(!ss.includes(TM.s))TM.s=ss[0]||'';
+ if(!TM.s)return '<p class=note>No subject is assigned to this class.</p>';
+ const pp=tmPat(c,TM.s);if(TM.hd.pid!==pp.id){TM.hd.pid=pp.id;TM.hd.tm=pp.tm}
+ const med=tmMed(pp,c,TM.s);
+ return '<div class=card><div class=row><label class=lb>Class <select onchange="TM.c=this.value;TM.s=\'\';tmReset();render()">'+cl.map(x=>'<option value='+x.id+(x.id==c.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><label class=lb>Subject <select onchange="TM.s=this.value;tmReset();render()">'+ss.map(x=>'<option'+(x==TM.s?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label></div><div class=row><label class=lb>Medium <select onchange="tmMedSet(this.value)"><option value=u'+(med=='u'?' selected':'')+'>Urdu Medium (اردو میڈیم)</option><option value=e'+(med=='e'?' selected':'')+'>English Medium (انگریزی میڈیم)</option></select></label><span class=note>'+(med=='u'?'سوالات کی اقسام اردو میں':'Question types in English')+'</span></div><div class=row><button class="btn'+(TM.v=='bank'?'':' g')+'" onclick="TM.v=\'bank\';render()">Question bank</button><button class="btn'+(TM.v=='paper'?'':' g')+'" onclick="TM.v=\'paper\';render()">Make paper</button></div></div>'+(TM.v=='bank'?tmBankV(c,TM.s):tmPaperV(c,TM.s))}
+
+const PR={home:rHome,tt:rTeachers,cl:rClasses,pt:rPT,alt:rAbsent,staff:rStaff,stu:rStu,rs:rRs,rc:rRc,tm:rTm,fee:rFee,fv:rFv,slips:rSlips,leave:rLeave,setup:rSetup};
+function render(){
+ const adm=mode=='admin',lg=mode=='login';CS={};
+ document.body.classList.toggle('lg',lg);
+ $('#vL').style.display=lg?'block':'none';$('#pgc').style.display=lg?'none':'block';
+ document.title=S.app;if(lg)return;
+ if(!PT[pg]||(ADM.includes(pg)&&!adm)||(NOP&&(pg=='slips'||pg=='leave')))pg='home';
+  const navl=[['home','Dashboard'],['tmt'],['staff',PT.staff],['stu',PT.stu],['exm']].concat(adm?[['acc','Fees']].concat(NOP?[]:['slips','leave'].map(k=>[k,PT[k]])):[]);
+ const ni=(k,l,fn)=>'<button class="'+(k==pg?'on':'')+'" onclick="'+fn+'"><svg viewBox="0 0 24 24"><path d="'+(IC[k]||IC2[k])+'"/></svg><span>'+l+'</span></button>';
+ $('#nav').innerHTML=navl.map(x=>{const g=GR.find(q=>q[0]==x[0]);if(!g)return ni(x[0],x[1],"go('"+x[0]+"')");const open=OG[g[0]]!==undefined?OG[g[0]]:g[3].includes(pg);return '<button class="grp'+(open?' op':'')+(g[3].includes(pg)?' gon':'')+'" onclick="OG[\''+g[0]+'\']='+(!open)+';render()"><svg viewBox="0 0 24 24"><path d="'+IC[g[2]]+'"/></svg><span>'+g[1]+'</span><svg class=chv viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>'+(open?g[3].map(k=>ni(k,PT[k],"go('"+k+"')").replace('class="','class="sb2 ')).join(''):'')}).join('')+(adm?'<hr>'+ni('setup','Settings',"go('setup')")+ni('out','Logout','logout()'):'');
+ $('#sbl').innerHTML=(S.logo?'<img class=lgi src="'+S.logo+'">':'<svg viewBox="0 0 24 24" style="width:60px;height:60px"><path fill="#ffd400" d="'+IC.stu+'"/></svg>');
+
+ $('#ttl').textContent=pg=='home'?S.app:PT[pg];$('#sub').textContent=G('tag');
+ $('#q').style.display=['tt','staff','stu'].includes(pg)?'':'none';
+ $('#who').textContent=adm?'Admin':'';document.body.classList.toggle('adm',adm);
+ if(ME&&!S.teachers.some(t=>t.name==ME)){ME='';sv('ttme','')}
+ $('#meb').style.display=adm?'none':'';$('#adb').style.display=adm?'none':'';$('#meb').textContent=ME?'Teacher: '+ME:'Select teacher';
+ $('#pgc').innerHTML=(pg=='home'?'':'<button class="btn g np" onclick="go(\'home\')">← Home</button>')+PR[pg]();
+ if(cloud)setC(cloud)}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');look();fontCSS();render();pull().then(render);try{matchMedia('(max-width:800px)').addEventListener('change',look)}catch(e){}
+setInterval(()=>{if(mode=='teacher'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&$('#m').style.display!='flex'&&!document.body.classList.contains('pr'))pull().then(render)},300000);
+
+/* DEVELOPER CONTACT (fixed info, shown in the sidebar footer) */
+const DEV={name:'Muhammad Khuram Maqsood',short:'Muhammad Khuram',role:'Junior Clerk',org:'Govt. Arabic Model High School Kot Khuda Bakhsh, Arifwala',phone:'0303-2641455',wa:'923032641455',email:'maqsoodkhuram2@gmail.com',img:'data:image/jpeg;base64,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'};Object.freeze(DEV);
+const devAv=()=>DEV.img?'<img draggable=false oncontextmenu="return false" src="'+DEV.img+'">':'MK';
+function devCard(){if(document.getElementById('dvo'))return;const o=document.createElement('div');o.id='dvo';o.onclick=e=>{if(e.target===o)o.remove()};
+ o.innerHTML='<div class=dvc><div class=av>'+devAv()+'</div><span class=rl>Developer</span><h3>'+DEV.name+'</h3><p class=ds>'+DEV.role+'<br>'+DEV.org+'</p><a class=ph href="tel:'+DEV.phone.replace(/-/g,'')+'">'+DEV.phone+'</a><a class="ph em" href="mailto:'+DEV.email+'">'+DEV.email+'</a><a class=wa target=_blank rel=noopener href="https://wa.me/'+DEV.wa+'"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.07-1.17.1-1.9-.12a17 17 0 0 1-1.72-.64c-3.03-1.3-5-4.34-5.15-4.54-.15-.2-1.23-1.63-1.23-3.1 0-1.48.77-2.2 1.04-2.5.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.7-.18 1.4z"/></svg>WhatsApp</a><button onclick="document.getElementById(\'dvo\').remove()">Close</button></div>';
+ document.body.appendChild(o)}
+{const e=document.getElementById('dvi');if(e)e.innerHTML=devAv()}
+</script></body></html>
